@@ -131,14 +131,29 @@ function paymet(price) {
 //     console.log(price);
 // })
 
-let res = searchPizza()
-let price =0
-res.then(function (price) {
-    return addToCart(price)
-}).then(function (price) {
-    return paymet(price)
-}).then(function () {
-    console.log("Bss Aa hee gaya Pizza");
-}).catch(function (err) {
-    console.log(err);
-})
+// let res = searchPizza()
+// let price =0
+// res.then(function (price) {
+//     return addToCart(price)
+// }).then(function (price) {
+//     return paymet(price)
+// }).then(function () {
+//     console.log("Bss Aa hee gaya Pizza");
+// }).catch(function (err) {
+//     console.log(err);
+// })
+
+// ----------------------------- Ek baar upar wala method dekh aur ek baar neeche wala method dekh. Neeche wala method kitna easy hai. ------------------------------------------
+
+async function orderFood() {
+    try {
+        let price = await searchPizza()
+        await addToCart()
+        await paymet(price)
+        console.log("bs aa he gaya pizza");
+    }catch (err){
+        console.log(err);
+    }
+}
+
+orderFood()
