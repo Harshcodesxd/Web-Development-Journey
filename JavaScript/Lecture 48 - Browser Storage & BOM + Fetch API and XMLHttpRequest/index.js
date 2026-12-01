@@ -45,7 +45,7 @@
 async function getUser(username = "Harshcodesxd") {
     const response = await fetch(`https://api.github.com/users/${username}`) // fetch ka kam hota h ek api end point se data lana rightnow vo apigithub end point se la rha 
     const data = await response.json() //response.json ka use karke humne main data nikala hai isme. 
-    console.log(data);
+    return data
 }
 
 getUser("harshxflow69")
