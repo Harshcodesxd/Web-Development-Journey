@@ -114,7 +114,7 @@
 //     }
 // }
 
-// fun5()
+//  fun5()
 
 
 // try , catch, finally isse syntax bahut zyada achha ho jata hai, `async function` me. 
