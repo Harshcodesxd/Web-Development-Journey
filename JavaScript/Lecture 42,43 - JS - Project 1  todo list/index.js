@@ -7,28 +7,8 @@ const taskComplete = document.querySelector("#complete-count");
 
 
 // 'Go to GYM', "Revision Web Dev", "Take class"
-let todos = [
-    {
-        id: Date.now() + 1,
-        text: "Go to gym",
-        isCompleted: false
-    },
-    {
-        id: Date.now() + 2,
-        text: "Revision Web Dev",
-        isCompleted: false
-    },
-    {
-        id: Date.now() + 3,
-        text: "Take Class",
-        isCompleted: false
-    },
-    {
-        id: Date.now() + 4,
-        text: "Eat Healthy",
-        isCompleted: false
-    }
-];
+let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
 
 let editTodoId = null // flag
 
@@ -48,6 +28,8 @@ formBtn.classList = "text-white px-5 py-3 bg-indigo-500 rounded-lg"
         );
         editTodoId = null;
         formBtn.textContent = "Add";
+
+        localStorage.setItem("todos", JSON.stringify(todos))
     } else {
         const newTodo = {
             id: Date.now(),
@@ -55,6 +37,7 @@ formBtn.classList = "text-white px-5 py-3 bg-indigo-500 rounded-lg"
             isCompleted: false
         };
         todos.push(newTodo);
+        localStorage.setItem("todos", JSON.stringify(todos)) // for local storage
     }
 
     todoInput.value = "";
@@ -78,12 +61,12 @@ function addTodo(todo) {
 
     li.dataset.id = todo.id // this is original method no jugad
 
-    li.classList = `flex gap-2 border border-slate-300 p-4 rounded-xl`
+    li.classList = `flex items-center gap-2 border border-slate-300 p-4 rounded-xl`
     li.innerHTML = ` <input  data-id = "${todo.id}" ${todo.isCompleted ? "checked" : ""} data-action="toggle" type="checkbox">
          <p class="flex-1 ${todo.isCompleted ? "line-through text-red-400" : ""} " > ${todo.text}</p>
             <div class="flex gap-3">
-                <button  data-action="edit" data-id= "${todo.id}">Edit</button>
-                <button data-action="delete" data-id= "${todo.id}">Delete</button>
+               <button type="button" class="rounded bg-amber-50 px-3.5 py-1.5 text-xs font-semibold text-amber-700 hover:bg-amber-100" data-action="edit">Edit</button>
+<button type="button" class="rounded bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100" data-action="delete">Delete</button>
             </div>`
 
     todoList.append(li); // ul -> li
@@ -133,7 +116,7 @@ todoList.addEventListener('click', (e) => {
             }
             return todo
         })
-
+localStorage.setItem("todos", JSON.stringify(todos))
         renderTodo()
 
     }
@@ -144,7 +127,7 @@ function deleteTodo(id) { // deleting method
 if (editTodoId === id) resetForm();
     todos = todos.filter((todo) => todo.id !== Number(id));
     renderTodo();
-
+localStorage.setItem("todos", JSON.stringify(todos))
     // renderTodo() // ALL LI'S WILL REFRESH IF SOMEONE GET DELETED IT WILL MAKE THE PERFORMANCE SLOW IF THERE ARE 1LAKH TASKS
 
 }
