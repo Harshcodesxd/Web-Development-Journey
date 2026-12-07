@@ -50,46 +50,58 @@
 
 
 class BankAccount {
-    #balance; // this is private property used to prevent the balance change outside the class
+    #balance; // this is private property
+    static totalBankAccount = 0;
     constructor(initialBalance) {
         this.#balance = initialBalance
+        BankAccount.totalBankAccount++;
     }
 
-    get() {
+    get() { // method
         console.log(this.#balance);
     }
 
-    withdraw(amount) {
+    withdraw(amount) { // method
         if (amount > this.#balance) {
-            console.log("greeb h tu bete");
+            console.log("Bete itne paise na hai tere pass");
             return
         }
 
         this.#balance = this.#balance - amount
     }
 
-    deposit(amount) {
-        if(amount <= 0 ) {
-            console.log("Bete Pagal samja hua kya, mujhe aate hai edge cases handle krne greeb!");
+    deposit(amount) { // method
+        if (amount <= 0) {
+            console.log("Bete pagal samjha hua kya, muje aate hai edge cases handle krne garib");
             return
         }
         this.#balance = this.#balance + amount
+    }
 
+    static calculateTax(){ // static method
+        console.log("calculating tax...");
     }
 }
 
-
 let acc1 = new BankAccount(500);
+let acc2 = new BankAccount(500);
+let acc3 = new BankAccount(500);
+let acc4 = new BankAccount(500);
 
+// acc1.get()
+// acc1.withdraw(500)
+// acc1.get()
+// acc1.deposit(14322)
+// acc1.get()
+// acc1.withdraw(14000)
+// acc1.get()
+
+// acc1.#balance = 1200213123 // Private field '#balance' must be declared in an enclosing class
 
 acc1.get()
-acc1.withdraw(5152)
+
+acc1.deposit(-111)
 acc1.get()
-acc1.deposit(12)
-acc1.get()
-acc1.withdraw(1420)
-acc1.get()
-
-
-
-
+// acc1.calculateTax() // acc1.calculateTax is not a function
+// BankAccount.calculateTax 
+console.log(BankAccount.totalBankAccount);
