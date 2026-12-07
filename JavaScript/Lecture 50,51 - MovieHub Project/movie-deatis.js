@@ -79,5 +79,5 @@ function displayMovie(data){
 
     </div> `
 
-       movieDetail.append(div)
+    movieDetail.append(div)// for showing on webpage
 }
