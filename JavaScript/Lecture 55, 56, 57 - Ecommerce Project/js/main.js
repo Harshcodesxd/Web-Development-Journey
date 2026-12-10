@@ -3,7 +3,9 @@ const CATEGORY_API = "https://dummyjson.com/products/categories";
 
 const productContainer = document.querySelector("#products-container");
 const categoryFilters = document.querySelector("#category-filters");
+const searchInput = document.querySelector("#search-input");
 
+// let allProducts = [] // we are not using this method coz we don't need to store all products in our device when we have apis for all. agr api nhi hoti to we have to store the products in our device for search bar and other too
 let allCategories = []
 
 function formatCategory(category) {
@@ -63,12 +65,12 @@ async function fetchCategories() {
     renderCategories();
 }
 
-function renderCategories(currentCategory = "all") {
+function renderCategories(currentCategoryslug = "all") {
     categoryFilters.innerHTML = ""; // semicolam is a good practise yha nhi lgaya tha to error aya next line m
 
     allCategories.forEach(({ name, slug, url }) => { // before "c" was repeating 3 times below but now we did object destructuring. || edited api response {name:"all , slug : "all", url : PRODUCTS_API }
         let button = document.createElement("button");
-        if (currentCategory === slug) {
+        if (currentCategoryslug === slug) {
             button.className = "px-4 py-2 rounded-md text-sm font-medium bg-teal-700 text-white capitalize transition";
         } else {
             button.className = "px-4 py-2 rounded-md text-sm font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 capitalize transition"
@@ -84,20 +86,16 @@ function renderCategories(currentCategory = "all") {
 
 
 
-fetchProducts(PRODUCTS_API);
-fetchCategories();
-
-
 categoryFilters.addEventListener("click", (e) => {
     e.stopPropagation();
 
     const element = e.target.closest("button"); // find out kiya kya click kiya gya h 
 
       if (!element) return; // check lgaya h pura div ki jagah sirf element p kam krwane k liye 
-        const category = element.dataset.category //item ka text content nikala isse 
+        const categoryslug = element.dataset.category //item ka text content nikala isse 
         const url = element.dataset.url
       
-        renderCategories(category)
+        renderCategories(categoryslug)
         fetchProducts(url);
 
     
@@ -106,10 +104,19 @@ categoryFilters.addEventListener("click", (e) => {
 
 
 
+searchInput.addEventListener("input", (e) => {
+  e.stopPropagation();
+
+  let value = searchInput.value;// extracted value frm search input
+   
+  fetchProducts(`https://dummyjson.com/products/search?q=${value}`) // search api fetch kr rhe h 
+
+})
 
 
 
 
-
+fetchProducts(PRODUCTS_API);
+fetchCategories();
 
 function init() { }
