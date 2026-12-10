@@ -5,6 +5,7 @@ const productContainer = document.querySelector("#products-container");
 const categoryFilters = document.querySelector("#category-filters");
 const searchInput = document.querySelector("#search-input");
 const productDetailContainer = document.querySelector("#product-detail-container")
+const wishListCount = document.querySelector("#wishlist-count")
 
 
 // let allProducts = [] // we are not using this method coz we don't need to store all products in our device when we have apis for all. agr api nhi hoti to we have to store the products in our device for search bar and other too
@@ -19,8 +20,8 @@ function getItem(key) {
   return JSON.parse(localStorage.getItem(key)) || [];
 }
 
-function setItem() {
-
+function setItem(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
 }
 
 
@@ -277,37 +278,48 @@ async function loadProductPage() {
     e.preventDefault();
 
     const wishlistProducts = getItem("wishlist")
+    if(wishlistProducts.length){
 
-    wishlistProducts.forEach(product => {
-      if (product.id === data.id) {
-        return
+      const isExist = wishlistProducts.some(p => p.id === data.id)
+      if(!isExist) {
+        localStorage.setItem("wishlist", JSON.stringify([data, ...wishlistProducts]))
       }
+
+    }else {
       localStorage.setItem("wishlist", JSON.stringify([data, ...wishlistProducts]))
-    })
+    }
 
-    console.log(getItem("wishlist"));
 
-  })
+  updateWishlistCount()
+  }) 
+
 
 }
 
 
+function updateWishlistCount() {
+   const count = document.querySelector("#wishlist-count");
+  if (count) {
+    count.textContent = getItem("wishlist").length;
+  }
+}
 
-// const addToCartBtn = document.querySelector("#add-to-cart-btn")
+
+
+
+
+
+
 
 
 
 loadProductPage()
-
 
 if (productContainer) {
   fetchProducts(PRODUCTS_API);
   fetchCategories();
 
 }
-
-
-
 
 
 
