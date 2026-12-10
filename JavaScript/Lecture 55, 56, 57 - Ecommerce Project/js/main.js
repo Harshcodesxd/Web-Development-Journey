@@ -5,15 +5,24 @@ const productContainer = document.querySelector("#products-container");
 const categoryFilters = document.querySelector("#category-filters");
 const searchInput = document.querySelector("#search-input");
 const productDetailContainer = document.querySelector("#product-detail-container")
-const addToCartBtn = document.querySelector("#add-to-cart-btn")
-const addToWishlistBtn = document.querySelector("#add-to-wishlist-btn")
+
 
 // let allProducts = [] // we are not using this method coz we don't need to store all products in our device when we have apis for all. agr api nhi hoti to we have to store the products in our device for search bar and other too
 let allCategories = [];
+let wishlistProducts = JSON.parse(localStorage.getItem("wishlist")) || [];
 
 function formatCategory(category) {
   return category.replaceAll("-", " "); // replace ek string ka function hota h jo replace krne k liye koi chiz
 }
+
+function getItem(key) {
+  return JSON.parse(localStorage.getItem(key)) || [];
+}
+
+function setItem() {
+
+}
+
 
 async function fetchProducts(url) {
   //for fetching products api
@@ -140,10 +149,14 @@ async function loadProductPage() {
   productDetailContainer.innerHTML = "Loading..."
   const response = await fetch(url);
   const data = await response.json();
-  console.log(data);
+
+  if (data.message) {
+    productDetailContainer.innerHTML = "Failed to load product details"
+    return
+  }
 
 
-  const {thumbnail, category, price, rating, reviews, title, description } = data
+  const { thumbnail, category, price, rating, reviews, title, description } = data
 
 
   const div =
@@ -254,9 +267,36 @@ async function loadProductPage() {
         </div>
       </div>`
 
+  // Important: Variable ko upar declare karna galat nahi hai. Lekin querySelector() ko button create hone ke baad execute karna zaroori hai.
   productDetailContainer.innerHTML = div
 
+
+  const addToWishlistBtn = document.querySelector("#add-to-wishlist-btn")
+
+  addToWishlistBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const wishlistProducts = getItem("wishlist")
+
+    wishlistProducts.forEach(product => {
+      if (product.id === data.id) {
+        return
+      }
+      localStorage.setItem("wishlist", JSON.stringify([data, ...wishlistProducts]))
+    })
+
+    console.log(getItem("wishlist"));
+
+  })
+
 }
+
+
+
+// const addToCartBtn = document.querySelector("#add-to-cart-btn")
+
+
+
 loadProductPage()
 
 
