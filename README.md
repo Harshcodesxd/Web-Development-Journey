@@ -9,9 +9,9 @@
 ## 📊 Learning Progress Dashboard
 
 ```
-Overall Progress: [██████████████░░░░░░░░░░░░░░░░░░░░░░░░] ~37% (51 / 138 Sessions)
-Current Status  : Completed Asynchronous JavaScript (Promises & Async/Await)
-Next Up         : OOP in JS (Prototypes & Classes), JS Projects 2 & 3 ➔ React.js Deep Dive
+Overall Progress: [████████████████░░░░░░░░░░░░░░░░░░░░░░] ~40% (55 / 138 Sessions)
+Current Status  : Completed OOP in JS (Classes, Prototypes, Inheritance, call/apply/bind) — Building JS Project 3 (Ecommerce Store)
+Next Up         : Complete Ecommerce Wishlist & Cart Logic ➔ React.js Deep Dive (Phase 3)
 ```
 
 | Module | Status | Total Lectures / Coverage | Key Highlights |
@@ -23,8 +23,8 @@ Next Up         : OOP in JS (Prototypes & Classes), JS Projects 2 & 3 ➔ React.
 | **5. Core JavaScript & Engine Internals** | ✅ Completed | Sessions 27 – 38 | Scopes, Closures, Hoisting, Call Stack, `this`, Coercion |
 | **6. DOM Manipulation & Events** | ✅ Completed | Sessions 38 – 43 | DOM Selection, Manipulation, Event Bubbling/Delegation |
 | **7. JavaScript Project 1** | ✅ Completed | Sessions 44 – 45 | Interactive Todo List with DOM & Event Handling |
-| **8. Asynchronous JavaScript** | ✅ Completed | Sessions 46 – 51 | Event Loop, Callbacks, Promises, `Promise.*`, Async/Await |
-| **9. Advanced JS & OOP** | ⏳ *Up Next* | Sessions 52 – 56 | Prototypes, Classes, Inheritance, JS Projects 2 & 3 |
+| **8. Asynchronous JavaScript** | ✅ Completed | Sessions 46 – 51 | Event Loop, Callbacks, Promises, Async/Await, Fetch API, MovieHub (JS Project 2) |
+| **9. Advanced JS & OOP** | 🔄 *In Progress* | Sessions 52 – 56 | Classes, Prototypes, Inheritance, `call/apply/bind` ✅; Ecommerce Store (JS Project 3) 🔄 |
 | **10. React.js & Modern Frontend** | 📋 *Upcoming* | Sessions 57 – 76 | Hooks, React Router, Redux Toolkit/Zustand, React 19 |
 | **11. Backend: Node.js & Express.js** | 📋 *Upcoming* | Sessions 77 – 95 | Libuv, Streams, REST APIs, MVC, JWT Auth, Security |
 | **12. Databases, Redis & DevOps** | 📋 *Upcoming* | Sessions 96 – 112 | MongoDB, Mongoose, Aggregations, Redis, Docker, CI/CD |
@@ -89,7 +89,14 @@ Website practicle/
 │   ├── lecture 44 - Async JS/            # Event Loop, Call Stack, Web APIs, setTimeout
 │   ├── lecture 45 - Callbacks/           # Higher Order Functions, Callback Hell
 │   ├── Lecture 46 - Promises/            # Promise Chaining, Inversion of Control Resolution
-│   └── Lecture 47 - Async Await/         # async/await, Promise Methods, try/catch Error Handling
+│   ├── Lecture 47 - Async Await/         # async/await, Promise Methods, try/catch Error Handling
+│   ├── Lecture 48 - Browser Storage & Fetch/ # localStorage, BOM, Fetch API & XMLHttpRequest
+│   ├── Lecture 49 - Doubt Class/         # JavaScript Concepts Practice & Doubt Resolution
+│   ├── Lecture 50,51 - MovieHub Project/ # Project 4: MovieHub Search App (OMDb API)
+│   ├── Lecture 52 - classes in js/       # ES6 Classes, Constructors, Static & Instance Methods
+│   ├── Lecture 53 - Prototype Chain/     # Prototypes, __proto__, Object.getPrototypeOf
+│   ├── Lecture 54 - Inheritance & Binding/ # extends, super(), call, apply & bind
+│   └── Lecture 55, 56, 57 - Ecommerce Project/ # Project 5: Ecommerce Store (DummyJSON API) [In Progress]
 └── pdfs/                                 # Class Reference PDFs, Cheatsheets & Homework Notes
 ```
 
@@ -108,6 +115,16 @@ Website practicle/
 ### 3. 📝 [Interactive Todo List App (JS Project 1)](file:///c:/Users/minem/Desktop/web%20dev%20coding%20learning/Website%20practicle/JavaScript/Lecture%2042,43%20-%20JS%20-%20Project%201%20%20todo%20list/index.html)
 * **Tech:** Vanilla JavaScript (ES6+), DOM APIs, CSS
 * **Features:** Dynamic task creation, status toggles, deletion, event delegation, and real-time DOM updates.
+
+### 4. 🎬 [MovieHub — Film & Series Search App (JS Project 2)](file:///c:/Users/minem/Desktop/web%20dev%20coding%20learning/Website%20practicle/JavaScript/Lecture%2050,51%20-%20MovieHub%20Project/index.html)
+* **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, OMDb API, CSS Animations
+* **Features:** Real-time movie/series search, responsive poster grid with fallbacks, URL query parameter routing (`?id=imdbID`), and dedicated movie details page.
+* **Links:** [Live Demo](https://movie-hub-js-2nd.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/movie-hub)
+
+### 5. 🛒 [Store — Ecommerce Web App (JS Project 3 — In Progress 🔄)](file:///c:/Users/minem/Desktop/web%20dev%20coding%20learning/Website%20practicle/JavaScript/Lecture%2055,%2056,%2057%20-%20Ecommerce%20Project/index.html)
+* **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, DummyJSON API, `localStorage`
+* **Features Built So Far:** API-driven product catalog, dynamic category filter pills with event delegation, live search, INR price conversion, and product details page (`?id=`).
+* **Currently Building:** Wishlist `localStorage` sync & badge counter fix, Wishlist page, and Cart functionality.
 
 ---
 
@@ -131,8 +148,9 @@ Website practicle/
 - [x] **Week 12 – 13:** Browser Storage (localStorage/sessionStorage), BOM, Debounce/Throttle
 - [x] **Week 13 – 14:** **JS Project 1 (Todo List)**, Event Loop, Microtask Queue, Callbacks
 - [x] **Week 14:** Promises (`Promise.all`, `race`, `allSettled`), Inversion of Control, `async/await`
-- [ ] **Week 15:** Classes, Constructor Functions, Prototypes, Prototype Chain & Inheritance
-- [ ] **Week 15 – 16:** **JS Project 2** & **JS Project 3**
+- [x] **Week 15:** Classes, Constructor Functions, Prototypes, Prototype Chain, Inheritance & `call`/`apply`/`bind`
+- [x] **Week 15:** **JS Project 2 (MovieHub)** — Search & Details App with OMDb API
+- [ ] **Week 16:** **JS Project 3 (Ecommerce Store)** — 🔄 *In Progress* (Products, Filters, Search & Details ✅; Wishlist & Cart in progress)
 
 ### Phase 3: Modern Frontend with React.js (Sessions 57 – 76) ⏳
 - [ ] **Week 16 – 17:** React Architecture, Vite Setup, JSX, Functional Components, Props & `useState`
