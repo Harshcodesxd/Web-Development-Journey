@@ -281,29 +281,7 @@ async function loadProductPage() {
   addToWishlistBtn.addEventListener("click", (e) => { //addtowishlist btn
     e.preventDefault();
 
-    const wishlistProducts = getItem("wishlist")
-    if (wishlistProducts.length) {
-
-      const isExist = wishlistProducts.some(p => p.id === data.id)
-      if (!isExist) {
-        // localStorage.setItem(
-        //   "wishlist",
-        //    JSON.stringify([data, ...wishlistProducts]))// we created a reusable function above and used it  below
-
-
-        setItem("wishlist", [data, ...wishlistProducts]);
-      }
-
-    } else {
-      // localStorage.setItem(
-      //   "wishlist", 
-      //   JSON.stringify([data, ...wishlistProducts])) // we created a reusable function above and used it  below
-
-      setItem("wishlist", [data]);
-
-    }
-
-    updateWishlistCount()
+  addtowishlist(data)
   })
 
 
@@ -311,21 +289,6 @@ async function loadProductPage() {
     e.preventDefault();
 
     addToCart(data)
-    //   const cartProducts = getItem("cart")
-    //   if (cartProducts.length) {
-
-    //     const isExist = wishlistProducts.some(p => p.id === data.id)
-    //     if (!isExist) {
-    //       setItem("cart", [data, ...cartProducts]);
-    //     }
-
-    //   } else {
-    //     setItem("cart", [data]);
-
-    //   }
-
-    //   updateCartCount()
-    // 
 
   });
 }
@@ -443,6 +406,25 @@ function loadWishListPage() {
 
 
 }
+
+
+function addtowishlist(data) {
+  const wishlistProducts = getItem("wishlist")
+    if (wishlistProducts.length) {
+
+      const isExist = wishlistProducts.some(p => p.id === data.id)
+      if (!isExist) {
+        setItem("wishlist", [data, ...wishlistProducts]);
+      }
+
+    } else {
+      setItem("wishlist", [data]);
+
+    }
+    updateWishlistCount()
+}
+
+
 
 
 function addToCart(data) {
@@ -583,6 +565,19 @@ function loadCart() {
               </button>
             </div>
             `
+
+
+    itemDiv.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const removeCartBtn = e.target.closest(".cart-remove-btn")
+      if(removeCartBtn) {
+      const filterProducts = getItem("cart").filter(({ id : itemId }) => itemId !== id);
+      setItem("cart", filterProducts)
+      updateCartCount()
+      loadCart()
+      }
+    })
+
 
     div1.append(itemDiv)
           
