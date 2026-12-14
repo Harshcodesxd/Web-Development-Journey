@@ -4,28 +4,17 @@ const CATEGORY_API = "https://dummyjson.com/products/categories";
 const productContainer = document.querySelector("#products-container");
 const categoryFilters = document.querySelector("#category-filters");
 const searchInput = document.querySelector("#search-input");
-const productDetailContainer = document.querySelector("#product-detail-container")
-const wishListCount = document.querySelector("#wishlist-count")
-const CartCount = document.querySelector("#cart-count")
+const productDetailContainer = document.querySelector(
+  "#product-detail-container",
+);
+const wishListCount = document.querySelector("#wishlist-count");
+const CartCount = document.querySelector("#cart-count");
 const count = document.querySelector("#wishlist-count");
 const cartContainer = document.querySelector("#cart-container");
-
 
 // let allProducts = [] // we are not using this method coz we don't need to store all products in our device when we have apis for all. agr api nhi hoti to we have to store the products in our device for search bar and other too
 let allCategories = [];
 let wishlistProducts = JSON.parse(localStorage.getItem("wishlist")) || [];
-
-function formatCategory(category) {
-  return category.replaceAll("-", " "); // replace ek string ka function hota h jo replace krne k liye koi chiz
-}
-
-function getItem(key) {
-  return JSON.parse(localStorage.getItem(key)) || [];
-}
-
-function setItem(key, data) {
-  localStorage.setItem(key, JSON.stringify(data));
-}
 
 
 async function fetchProducts(url) {
@@ -36,135 +25,28 @@ async function fetchProducts(url) {
   renderProducts(data.products);
 }
 
-function convertToINR(price) {
-  return (price * 96.29).toFixed(2)
-}
-
-
-function renderProducts(products) {
-  productContainer.innerHTML = "";
-  if (products.length > 0) {
-    products.forEach((p) => {// p for easy way of selecting products
-
-      let article = document.createElement("article");
-      article.className =
-        "bg-white border border-slate-200 rounded-lg p-4 flex flex-col justify-between hover:border-slate-300 hover:shadow-sm transition";
-
-      let card = ` 
-          <div class="h-48 w-full flex items-center justify-center p-3 mb-4 bg-white">
-            <img src="${p.thumbnail}"
-              alt="${p.title}" class="max-h-full max-w-full object-contain" loading="lazy">
-          </div>
-          <div class="flex-grow flex flex-col">
-            <span class="text-xs font-semibold text-teal-700 uppercase tracking-wider mb-1">
-              ${formatCategory(p.category)}
-            </span>
-            <h2 class="font-semibold text-slate-900 text-sm mb-2 line-clamp-2" title="${p.title}">
-              ${p.title}
-            </h2>
-            <div class="mt-auto pt-2">
-              <span class="text-lg font-bold text-slate-900">
-                ₹${convertToINR(p.price)}
-              </span>
-            </div>
-            <a href="product-details.html?id=${p.id}"
-              class="mt-4 block w-full text-center bg-teal-700 hover:bg-teal-800 text-white text-sm font-medium py-2 px-4 rounded transition">
-              View Details
-            </a>
-          </div> `;
-
-      article.innerHTML = card;
-      productContainer.append(article);
-    });
-  } else {
-    productContainer.innerHTML = "Product Not Found!"
-  }
-}
-
-async function fetchCategories() {
-  // for fetching categories api
-  const response = await fetch(CATEGORY_API);
-  const data = await response.json();
-  // console.log(data.products);
-  allCategories = [{ name: "all", slug: "all", url: PRODUCTS_API }, ...data];
-  renderCategories();
-}
-
-function renderCategories(currentCategoryslug = "all") {
-  categoryFilters.innerHTML = ""; // semicolam is a good practise yha nhi lgaya tha to error aya next line m
-
-  allCategories.forEach(({ name, slug, url }) => {
-    // before "c" was repeating 3 times below but now we did object destructuring. || edited api response {name:"all , slug : "all", url : PRODUCTS_API }
-    let button = document.createElement("button");
-    if (currentCategoryslug === slug) {
-      button.className =
-        "px-4 py-2 rounded-md text-sm font-medium bg-teal-700 text-white capitalize transition";
-    } else {
-      button.className =
-        "px-4 py-2 rounded-md text-sm font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 capitalize transition";
-    }
-
-    button.type = "button";
-    button.textContent = name;
-    button.dataset.category = slug; // item ka original text nikalne k liye we used that in categoryFilters.
-    button.dataset.url = url;
-    categoryFilters.append(button);
-  });
-}
-
-
-if (categoryFilters) {
-  categoryFilters.addEventListener("click", (e) => {
-    e.stopPropagation();
-
-    const element = e.target.closest("button"); // find out kiya kya click kiya gya h
-
-    if (!element) return; // check lgaya h pura div ki jagah sirf element p kam krwane k liye
-    const categoryslug = element.dataset.category; //item ka text content nikala isse
-    const url = element.dataset.url;
-
-    renderCategories(categoryslug);
-    fetchProducts(url);
-  });
-}
-
-
-
-if (searchInput) {
-  searchInput.addEventListener("input", (e) => {
-    e.stopPropagation();
-
-    let value = searchInput.value; // extracted value frm search input
-    fetchProducts(`https://dummyjson.com/products/search?q=${value}`); // search api fetch kr rhe h
-  });
-}
-
-
 async function loadProductPage() {
-
   if (!productDetailContainer) {
-    return
+    return;
   }
 
-  const params = new URLSearchParams(window.location.search)
-  const id = params.get("id")
-  const url = `https://dummyjson.com/products/${id}`
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  const url = `https://dummyjson.com/products/${id}`;
 
-  productDetailContainer.innerHTML = "Loading..."
+  productDetailContainer.innerHTML = "Loading...";
   const response = await fetch(url);
   const data = await response.json();
 
   if (data.message) {
-    productDetailContainer.innerHTML = "Failed to load product details"
-    return
+    productDetailContainer.innerHTML = "Failed to load product details";
+    return;
   }
 
+  const { thumbnail, category, price, rating, reviews, title, description } =
+    data;
 
-  const { thumbnail, category, price, rating, reviews, title, description } = data
-
-
-  const div =
-    `<div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+  const div = `<div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
         
         <div class="bg-white border border-slate-200 rounded-lg p-8 flex items-center justify-center min-h-[350px] md:min-h-[440px]">
           <img 
@@ -269,27 +151,131 @@ async function loadProductPage() {
           </div>
 
         </div>
-      </div>`
+      </div>`;
 
   // Important: Variable ko upar declare karna galat nahi hai. Lekin querySelector() ko button create hone ke baad execute karna zaroori hai.
-  productDetailContainer.innerHTML = div
+  productDetailContainer.innerHTML = div;
+
+  const qtyValue = document.querySelector("#qty-value");
+
+  document.querySelector("#qty-minus").addEventListener("click", (e) => {
+    e.stopPropagation();
+
+    if (Number(qtyValue.textContent) > 1) {
+      qtyValue.textContent = Number(qtyValue.textContent) - 1;
+    }
+  });
+
+  document.querySelector("#qty-plus").addEventListener("click", (e) => {
+    e.stopPropagation();
+    qtyValue.textContent = Number(qtyValue.textContent) + 1;
+  });
 
 
-  const addToWishlistBtn = document.querySelector("#add-to-wishlist-btn")
-  const addToCartBtn = document.querySelector("#add-to-cart-btn")
+  const addToWishlistBtn = document.querySelector("#add-to-wishlist-btn");
+  const addToCartBtn = document.querySelector("#add-to-cart-btn");
 
-  addToWishlistBtn.addEventListener("click", (e) => { //addtowishlist btn
+  addToWishlistBtn.addEventListener("click", (e) => {
+    //addtowishlist btn
     e.preventDefault();
+    addtowishlist(data);
+  });
 
-  addtowishlist(data)
-  })
-
-
-  addToCartBtn.addEventListener("click", (e) => { // addToCartBtn
+  addToCartBtn.addEventListener("click", (e) => {
+    // addToCartBtn
     e.preventDefault();
+    addToCart({ ...data, quantity: Number(qtyValue.textContent) });
+  });
+}
 
-    addToCart(data)
+async function fetchCategories() {
+  // for fetching categories api
+  const response = await fetch(CATEGORY_API);
+  const data = await response.json();
+  // console.log(data.products);
+  allCategories = [{ name: "all", slug: "all", url: PRODUCTS_API }, ...data];
+  renderCategories();
+}
 
+function formatCategory(category) {
+  return category.replaceAll("-", " "); // replace ek string ka function hota h jo replace krne k liye koi chiz
+}
+
+function getItem(key) {
+  return JSON.parse(localStorage.getItem(key)) || [];
+}
+
+function setItem(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+
+function convertToINR(price) {
+  return (price * 96.29).toFixed(2);
+}
+
+function renderProducts(products) {
+  productContainer.innerHTML = "";
+  if (products.length > 0) {
+    products.forEach((p) => {
+      // p for easy way of selecting products
+
+      let article = document.createElement("article");
+      article.className =
+        "bg-white border border-slate-200 rounded-lg p-4 flex flex-col justify-between hover:border-slate-300 hover:shadow-sm transition";
+
+      let card = ` 
+          <div class="h-48 w-full flex items-center justify-center p-3 mb-4 bg-white">
+            <img src="${p.thumbnail}"
+              alt="${p.title}" class="max-h-full max-w-full object-contain" loading="lazy">
+          </div>
+          <div class="flex-grow flex flex-col">
+            <span class="text-xs font-semibold text-teal-700 uppercase tracking-wider mb-1">
+              ${formatCategory(p.category)}
+            </span>
+            <h2 class="font-semibold text-slate-900 text-sm mb-2 line-clamp-2" title="${p.title}">
+              ${p.title}
+            </h2>
+            <div class="mt-auto pt-2">
+              <span class="text-lg font-bold text-slate-900">
+                ₹${convertToINR(p.price)}
+              </span>
+            </div>
+            <a href="product-details.html?id=${p.id}"
+              class="mt-4 block w-full text-center bg-teal-700 hover:bg-teal-800 text-white text-sm font-medium py-2 px-4 rounded transition">
+              View Details
+            </a>
+          </div> `;
+
+      article.innerHTML = card;
+      productContainer.append(article);
+    });
+  } else {
+    productContainer.innerHTML = "Product Not Found!";
+  }
+}
+
+
+
+function renderCategories(currentCategoryslug = "all") {
+  categoryFilters.innerHTML = ""; // semicolam is a good practise yha nhi lgaya tha to error aya next line m
+
+  allCategories.forEach(({ name, slug, url }) => {
+    // before "c" was repeating 3 times below but now we did object destructuring. || edited api response {name:"all , slug : "all", url : PRODUCTS_API }
+    let button = document.createElement("button");
+    if (currentCategoryslug === slug) {
+      button.className =
+        "px-4 py-2 rounded-md text-sm font-medium bg-teal-700 text-white capitalize transition";
+    } else {
+      button.className =
+        "px-4 py-2 rounded-md text-sm font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 capitalize transition";
+    }
+
+    button.type = "button";
+    button.textContent = name;
+    button.dataset.category = slug; // item ka original text nikalne k liye we used that in categoryFilters.
+    button.dataset.url = url;
+    categoryFilters.append(button);
   });
 }
 
@@ -301,12 +287,11 @@ function loadWishListPage() {
     return;
   }
 
-  const wishlistProducts = getItem("wishlist")
+  const wishlistProducts = getItem("wishlist");
 
-
-  const outterDiv = document.createElement("div")
-  outterDiv.className = "bg-white border border-slate-200 rounded-lg divide-y divide-slate-200 overflow-hidden shadow-sm"
-
+  const outterDiv = document.createElement("div");
+  outterDiv.className =
+    "bg-white border border-slate-200 rounded-lg divide-y divide-slate-200 overflow-hidden shadow-sm";
 
   if (!wishlistProducts.length) {
     wishlistContainer.innerHTML = `   <div class="bg-white border border-slate-200 rounded-lg p-12 text-center max-w-md mx-auto my-8">
@@ -320,17 +305,17 @@ function loadWishListPage() {
         <a href="index.html" class="inline-flex items-center justify-center bg-teal-700 hover:bg-teal-800 text-white font-medium px-6 py-2.5 rounded-md transition text-sm">
           Start Shopping
         </a>
-      </div>`
-    return
+      </div>`;
+    return;
   }
 
-
-  wishlistContainer.innerHTML = ""
+  wishlistContainer.innerHTML = "";
 
   wishlistProducts.forEach((data) => {
-    const { id, title, thumbnail, price } = data
-    const div = document.createElement("div")
-    div.className = "p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 justify-between"
+    const { id, title, thumbnail, price } = data;
+    const div = document.createElement("div");
+    div.className =
+      "p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 justify-between";
 
     const card = ` <div class="flex items-center gap-4 w-full sm:w-auto flex-1 min-w-0">
             <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white border border-slate-200 rounded p-1.5 flex items-center justify-center shrink-0">
@@ -373,93 +358,90 @@ function loadWishListPage() {
               </svg>
               <span>Remove from Wishlist</span>
             </button>
-          </div> `
+          </div> `;
 
-    div.innerHTML = card
-    outterDiv.append(div)
-  })
+    div.innerHTML = card;
+    outterDiv.append(div);
+  });
 
-  wishlistContainer.append(outterDiv)
+  wishlistContainer.append(outterDiv);
 
-
-  wishlistContainer.addEventListener("click", (e) => { //remove wishlistbtn
+  wishlistContainer.addEventListener("click", (e) => {
+    //remove wishlistbtn
     e.stopPropagation();
 
-    const removeWishlistBtn = e.target.closest(".wishlist-remove-btn")
-    const addToCartBtn = e.target.closest(".wishlist-add-cart-btn")
+    const removeWishlistBtn = e.target.closest(".wishlist-remove-btn");
+    const addToCartBtn = e.target.closest(".wishlist-add-cart-btn");
 
-    if (removeWishlistBtn) {      //wishlist remove
-      const removeProductId = Number(removeWishlistBtn.dataset.id)// string ko number p convert kiya otherwise error ata
-      const filterProducts = getItem("wishlist").filter(({ id }) => id !== removeProductId);
-      setItem("wishlist", filterProducts)
-      updateWishlistCount()
-      loadWishListPage()
+    if (removeWishlistBtn) {
+      //wishlist remove
+      const removeProductId = Number(removeWishlistBtn.dataset.id); // string ko number p convert kiya otherwise error ata
+      const filterProducts = getItem("wishlist").filter(
+        ({ id }) => id !== removeProductId,
+      );
+      setItem("wishlist", filterProducts);
+      updateWishlistCount();
+      loadWishListPage();
     }
 
-    if (addToCartBtn) {       //addtocart
+    if (addToCartBtn) {
+      //addtocart
       const productId = Number(addToCartBtn.dataset.id);
-      const data = getItem("wishlist").find(({ id }) => id === productId)
-      addToCart(data)
-
+      const data = getItem("wishlist").find(({ id }) => id === productId);
+      addToCart({ ...data, quantity: 1 });
     }
-  })
-
-
+  });
 }
-
 
 function addtowishlist(data) {
-  const wishlistProducts = getItem("wishlist")
-    if (wishlistProducts.length) {
-
-      const isExist = wishlistProducts.some(p => p.id === data.id)
-      if (!isExist) {
-        setItem("wishlist", [data, ...wishlistProducts]);
-      }
-
-    } else {
-      setItem("wishlist", [data]);
-
-    }
-    updateWishlistCount()
-}
-
-
-
-
-function addToCart(data) {
-  const cartProducts = getItem("cart")
-  if (cartProducts.length) {
-    const isExist = cartProducts.some((p) => p.id === data.id);
-
+  const wishlistProducts = getItem("wishlist");
+  if (wishlistProducts.length) {
+    const isExist = wishlistProducts.some((p) => p.id === data.id);
     if (!isExist) {
-      setItem("cart", [data, ...cartProducts]);
+      setItem("wishlist", [data, ...wishlistProducts]);
     }
   } else {
-    setItem("cart", [data]);
-
-
+    setItem("wishlist", [data]);
   }
-
-  updateCartCount()
+  updateWishlistCount();
 }
 
+function addToCart(data) {
+  const cartProducts = getItem("cart");
+  if (cartProducts.length) {
+    const isExist = cartProducts.find((p) => p.id === data.id);
+    if (isExist) {
+    const filterProducts = cartProducts.map((item) => {
+      if(item.id === isExist.id) {
+        return {
+          ...item, quantity: Number(data.quantity) + Number(isExist.quantity)
+        };
+      }
+      return item;
+    });
+    setItem("cart", filterProducts);
+    }  else {
+      setItem("cart", [data, ...cartProducts]);
+    }
 
-loadWishListPage()// calling the function for rendering the wishlist items
+  } else {
+    setItem("cart", [data]);
+  }
 
+  updateCartCount();
+}
+
+ // calling the function for rendering the wishlist items
 
 function updateWishlistCount() {
   count.textContent = getItem("wishlist").length;
-
 }
-
 
 function updateCartCount() {
-
-  CartCount.textContent = getItem("cart").length;
+  CartCount.textContent = getItem("cart").reduce((acc, cur) => {
+    return acc + Number(cur.quantity)
+  }, 0);
 }
-
-
 
 function loadCart() {
   if (!cartContainer) {
@@ -467,7 +449,7 @@ function loadCart() {
   }
 
   let cartData = getItem("cart");
-  cartContainer.innerHTML = ""
+  cartContainer.innerHTML = "";
 
   if (!cartData.length) {
     cartContainer.innerHTML = ` 
@@ -482,28 +464,27 @@ function loadCart() {
         <a href="index.html" class="inline-flex items-center justify-center bg-teal-700 hover:bg-teal-800 text-white font-medium px-6 py-2.5 rounded-md transition text-sm">
           Start Shopping
         </a>
-      </div>`
+      </div>`;
 
     return;
   }
 
-  const mainDiv = document.createElement("div")
-  mainDiv.classList = "grid grid-cols-1 lg:grid-cols-3 gap-8 items-start"
+  const mainDiv = document.createElement("div");
+  mainDiv.classList = "grid grid-cols-1 lg:grid-cols-3 gap-8 items-start";
 
-  const div1 = document.createElement("div")
-  div1.classList = "lg:col-span-2 bg-white border border-slate-200 rounded-lg divide-y divide-slate-200 overflow-hidden shadow-sm"
+  const div1 = document.createElement("div");
+  div1.classList =
+    "lg:col-span-2 bg-white border border-slate-200 rounded-lg divide-y divide-slate-200 overflow-hidden shadow-sm";
 
- let totalPrice = 0;
+  let totalPrice = 0;
 
-  cartData.forEach(item => {
-    const { id, title, thumbnail, price } = item
-    totalPrice = totalPrice + price;
+  cartData.forEach((item) => {
+    const { id, title, thumbnail, price, quantity } = item;
+    totalPrice = totalPrice + price * Number(quantity);
 
-
-    const itemDiv = document.createElement("div")
-    itemDiv.classList = "p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 justify-between"
-
-   
+    const itemDiv = document.createElement("div");
+    itemDiv.classList =
+      "p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 justify-between";
 
     itemDiv.innerHTML = `
               <div class="flex items-center gap-4 w-full sm:w-auto flex-1 min-w-0">
@@ -518,21 +499,25 @@ function loadCart() {
                   title="${title}">
                   ${title}
                 </a>
-                <p class="text-xs text-slate-500 mt-1">₹${convertToINR(price)} each</p>
+                <p class="text-xs text-slate-500 mt-1">${convertToINR(price)} each</p>
               </div>
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 w-full sm:w-auto shrink-0">
               <div class="flex items-center border border-slate-300 rounded bg-white">
-                <button type="button"
+                <button type="button" data-id=${id}
                   class="cart-qty-minus p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-l transition"
                   aria-label="Decrease quantity">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                     xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
                   </svg>
-                </button>
-                <span class="w-8 text-center text-xs font-semibold text-slate-800 select-none">1</span>
-                <button type="button"
+         </button>
+
+
+                <span class="w-8 text-center text-xs font-semibold text-slate-800 select-none">${quantity}</span>
+                
+               
+                <button type="button" data-id=${id}
                   class="cart-qty-plus p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-r transition"
                   aria-label="Increase quantity">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -542,7 +527,7 @@ function loadCart() {
                 </button>
               </div>
               <div class="w-20 text-right">
-                <span class="text-sm font-bold text-slate-900">₹${convertToINR(price)}</span>
+                <span class="text-sm font-bold text-slate-900">₹${(Number(quantity) * convertToINR(price)).toFixed(2)}</span>
               </div>
               <button type="button"
                 class="cart-wishlist-btn text-slate-400 hover:text-teal-700 p-1.5 rounded transition"
@@ -564,32 +549,32 @@ function loadCart() {
                 </svg>
               </button>
             </div>
-            `
-
+            `;
 
     itemDiv.addEventListener("click", (e) => {
       e.stopPropagation();
-      const removeCartBtn = e.target.closest(".cart-remove-btn")
-      const cartWishlistBtn = e.target.closest(".cart-wishlist-btn")
-      if(removeCartBtn) {
-      const filterProducts = getItem("cart").filter(({ id : itemId }) => itemId !== id);
-      setItem("cart", filterProducts)
-      updateCartCount()
-      loadCart()
+      const removeCartBtn = e.target.closest(".cart-remove-btn");
+      const cartWishlistBtn = e.target.closest(".cart-wishlist-btn");
+      if (removeCartBtn) {
+        const filterProducts = getItem("cart").filter(
+          ({ id: itemId }) => itemId !== id,
+        );
+        setItem("cart", filterProducts);
+        updateCartCount();
+        loadCart();
       }
 
-      if(cartWishlistBtn) {
-        addtowishlist(item) //wishlist m add krwane k liye 
+      if (cartWishlistBtn) {
+        addtowishlist(item); //wishlist m add krwane k liye
       }
-    })
+    });
 
-
-    div1.append(itemDiv)
-          
+    div1.append(itemDiv);
   });
 
-  const div2= document.createElement("div")
-  div2.classList = "bg-white border border-slate-200 rounded-lg p-6 shadow-sm sticky top-24"
+  const div2 = document.createElement("div");
+  div2.classList =
+    "bg-white border border-slate-200 rounded-lg p-6 shadow-sm sticky top-24";
 
   div2.innerHTML = `  <h2 class="text-lg font-bold text-slate-900 mb-4 pb-3 border-b border-slate-200">
             Order Summary
@@ -603,36 +588,95 @@ function loadCart() {
           <button type="button" id="checkout-btn"
             class="w-full bg-teal-700 hover:bg-teal-800 text-white font-medium py-3 px-4 rounded-md shadow-sm transition text-center">
             Proceed to Checkout
-          </button>`
+          </button>`;
 
+  mainDiv.append(div1, div2);
+  cartContainer.append(mainDiv);
 
+  mainDiv.querySelectorAll(".cart-qty-minus").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const span = e.currentTarget.nextElementSibling;
+      const id = e.currentTarget.dataset.id;
+      let value = Number(span.textContent);
+      if (value <= 1) {
+        //  removeFromCart()
+      } else {
+        span.textContent = Number(span.textContent) - 1;
+        updateCartItemQuantity(id, span.textContent)
+      }
+    });
+  });
 
-
-  mainDiv.append(div1, div2)
-  cartContainer.append(mainDiv)
+  mainDiv.querySelectorAll(".cart-qty-plus").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const span = e.currentTarget.previousElementSibling;
+      const id = e.currentTarget.dataset.id;
+      span.textContent = Number(span.textContent) + 1;
+      updateCartItemQuantity(id, span.textContent)
+    });
+  });
 }
 
-loadCart()
+
+function updateCartItemQuantity(id, quantity) {
+ const cartProducts = getItem("cart");
+    const filterProducts = cartProducts.map((item) => {
+      if(item.id === Number(id)) {
+        return {
+          ...item, quantity
+        };
+      }
+      return item;
+    });
+    setItem("cart", filterProducts);
+    loadCart()
+}
 
 
+function removeFromCart() { 
 
-
+}
 
 // for loading items from localstorage after page refreshes
-loadProductPage()
-updateCartCount()
-updateWishlistCount();
-
-if (productContainer) {
-  fetchProducts(PRODUCTS_API);
-  fetchCategories();
-
-}
-
-
 
 
 
 function init() {
+if (categoryFilters) {
+  categoryFilters.addEventListener("click", (e) => {
+    e.stopPropagation();
 
+    const element = e.target.closest("button"); // find out kiya kya click kiya gya h
+
+    if (!element) return; // check lgaya h pura div ki jagah sirf element p kam krwane k liye
+    const categoryslug = element.dataset.category; //item ka text content nikala isse
+    const url = element.dataset.url;
+
+    renderCategories(categoryslug);
+    fetchProducts(url);
+  });
 }
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    e.stopPropagation();
+
+    let value = searchInput.value; // extracted value frm search input
+    fetchProducts(`https://dummyjson.com/products/search?q=${value}`); // search api fetch kr rhe h
+  });
+}
+
+if (productContainer) {
+  fetchProducts(PRODUCTS_API);
+  fetchCategories();
+}
+
+loadProductPage();
+updateWishlistCount();
+loadWishListPage();
+updateCartCount();
+loadCart();
+
+ }
+
+ init()
