@@ -570,11 +570,16 @@ function loadCart() {
     itemDiv.addEventListener("click", (e) => {
       e.stopPropagation();
       const removeCartBtn = e.target.closest(".cart-remove-btn")
+      const cartWishlistBtn = e.target.closest(".cart-wishlist-btn")
       if(removeCartBtn) {
       const filterProducts = getItem("cart").filter(({ id : itemId }) => itemId !== id);
       setItem("cart", filterProducts)
       updateCartCount()
       loadCart()
+      }
+
+      if(cartWishlistBtn) {
+        addtowishlist(item) //wishlist m add krwane k liye 
       }
     })
 
