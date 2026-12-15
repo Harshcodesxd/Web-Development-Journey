@@ -9,9 +9,9 @@
 ## 📊 Learning Progress Dashboard
 
 ```
-Overall Progress: [████████████████░░░░░░░░░░░░░░░░░░░░░░] ~40% (55 / 138 Sessions)
-Current Status  : Completed OOP in JS (Classes, Prototypes, Inheritance, call/apply/bind) — Building JS Project 3 (Ecommerce Store)
-Next Up         : Complete Ecommerce Wishlist & Cart Logic ➔ React.js Deep Dive (Phase 3)
+Overall Progress: [████████████████░░░░░░░░░░░░░░░░░░░░░░] ~41% (56 / 138 Sessions)
+Current Status  : Phase 2 (JavaScript Mastery) Complete! Built JS Project 3 (Full Multi-Page Ecommerce Store)
+Next Up         : JS Expense Tracker Project ➔ Phase 3: React.js Deep Dive (Sessions 57 – 76)
 ```
 
 | Module | Status | Total Lectures / Coverage | Key Highlights |
@@ -24,8 +24,8 @@ Next Up         : Complete Ecommerce Wishlist & Cart Logic ➔ React.js Deep Div
 | **6. DOM Manipulation & Events** | ✅ Completed | Sessions 38 – 43 | DOM Selection, Manipulation, Event Bubbling/Delegation |
 | **7. JavaScript Project 1** | ✅ Completed | Sessions 44 – 45 | Interactive Todo List with DOM & Event Handling |
 | **8. Asynchronous JavaScript** | ✅ Completed | Sessions 46 – 51 | Event Loop, Callbacks, Promises, Async/Await, Fetch API, MovieHub (JS Project 2) |
-| **9. Advanced JS & OOP** | 🔄 *In Progress* | Sessions 52 – 56 | Classes, Prototypes, Inheritance, `call/apply/bind` ✅; Ecommerce Store (JS Project 3) 🔄 |
-| **10. React.js & Modern Frontend** | 📋 *Upcoming* | Sessions 57 – 76 | Hooks, React Router, Redux Toolkit/Zustand, React 19 |
+| **9. Advanced JS & OOP** | ✅ Completed | Sessions 52 – 56 | Classes, Prototypes, Inheritance, `call/apply/bind`, Ecommerce Store (JS Project 3) |
+| **10. React.js & Modern Frontend** | ⏳ *Up Next* | Sessions 57 – 76 | Hooks, React Router, Redux Toolkit/Zustand, React 19 *(after Expense Tracker)* |
 | **11. Backend: Node.js & Express.js** | 📋 *Upcoming* | Sessions 77 – 95 | Libuv, Streams, REST APIs, MVC, JWT Auth, Security |
 | **12. Databases, Redis & DevOps** | 📋 *Upcoming* | Sessions 96 – 112 | MongoDB, Mongoose, Aggregations, Redis, Docker, CI/CD |
 | **13. Next.js Full Stack** | 📋 *Upcoming* | Sessions 113 – 126 | App Router, Server Components, Server Actions, Auth.js |
@@ -96,7 +96,7 @@ Website practicle/
 │   ├── Lecture 52 - classes in js/       # ES6 Classes, Constructors, Static & Instance Methods
 │   ├── Lecture 53 - Prototype Chain/     # Prototypes, __proto__, Object.getPrototypeOf
 │   ├── Lecture 54 - Inheritance & Binding/ # extends, super(), call, apply & bind
-│   └── Lecture 55, 56, 57 - Ecommerce Project/ # Project 5: Ecommerce Store (DummyJSON API) [In Progress]
+│   └── Lecture 55, 56, 57 - Ecommerce Project/ # Project 5: Multi-Page Ecommerce Store (DummyJSON API + Cart & Wishlist)
 └── pdfs/                                 # Class Reference PDFs, Cheatsheets & Homework Notes
 ```
 
@@ -121,10 +121,9 @@ Website practicle/
 * **Features:** Real-time movie/series search, responsive poster grid with fallbacks, URL query parameter routing (`?id=imdbID`), and dedicated movie details page.
 * **Links:** [Live Demo](https://movie-hub-js-2nd.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/movie-hub)
 
-### 5. 🛒 [Store — Ecommerce Web App (JS Project 3 — In Progress 🔄)](file:///c:/Users/minem/Desktop/web%20dev%20coding%20learning/Website%20practicle/JavaScript/Lecture%2055,%2056,%2057%20-%20Ecommerce%20Project/index.html)
+### 5. 🛒 [Store — Multi-Page Ecommerce Web App (JS Project 3)](file:///c:/Users/minem/Desktop/web%20dev%20coding%20learning/Website%20practicle/JavaScript/Lecture%2055,%2056,%2057%20-%20Ecommerce%20Project/index.html)
 * **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, DummyJSON API, `localStorage`
-* **Features Built So Far:** API-driven product catalog, dynamic category filter pills with event delegation, live search, INR price conversion, and product details page (`?id=`).
-* **Currently Building:** Wishlist `localStorage` sync & badge counter fix, Wishlist page, and Cart functionality.
+* **Features:** Multi-page storefront (`index.html`, `product-details.html`, `wishlist.html`, `cart.html`), live API product catalog & category filters with event delegation, real-time search, INR conversion (`₹`), persistent `localStorage` Wishlist & Cart with live header badge counters, quantity controls, cross-adding between Cart & Wishlist, and dynamic Order Summary calculation.
 
 ---
 
@@ -140,7 +139,7 @@ Website practicle/
 - [x] **Week 7:** Responsive Web Design, Media Queries & Tailwind CSS Setup
 - [x] **Week 8:** Tailwind Responsive Projects & Git/GitHub Basics (Version Control, Remotes)
 
-### Phase 2: JavaScript Mastery (Sessions 27 – 56) 🔄 *In Progress*
+### Phase 2: JavaScript Mastery (Sessions 27 – 56) ✅
 - [x] **Week 8 – 9:** Variables, Operators, Control Flow, Math/String/Date Built-ins, Array Methods
 - [x] **Week 9 – 10:** Objects, Destructuring, Spread/Rest, Map/Filter/Reduce, Scopes, Closures
 - [x] **Week 10 – 11:** Execution Context, Hoisting, `this` Binding, Type Coercion, RegEx & Errors
@@ -150,7 +149,8 @@ Website practicle/
 - [x] **Week 14:** Promises (`Promise.all`, `race`, `allSettled`), Inversion of Control, `async/await`
 - [x] **Week 15:** Classes, Constructor Functions, Prototypes, Prototype Chain, Inheritance & `call`/`apply`/`bind`
 - [x] **Week 15:** **JS Project 2 (MovieHub)** — Search & Details App with OMDb API
-- [ ] **Week 16:** **JS Project 3 (Ecommerce Store)** — 🔄 *In Progress* (Products, Filters, Search & Details ✅; Wishlist & Cart in progress)
+- [x] **Week 16:** **JS Project 3 (Ecommerce Store)** — Multi-page Storefront, DummyJSON API, Cart & Wishlist (`localStorage`)
+- [ ] **Bonus Practice:** **JS Expense Tracker** — *Next Destination* 🎯
 
 ### Phase 3: Modern Frontend with React.js (Sessions 57 – 76) ⏳
 - [ ] **Week 16 – 17:** React Architecture, Vite Setup, JSX, Functional Components, Props & `useState`

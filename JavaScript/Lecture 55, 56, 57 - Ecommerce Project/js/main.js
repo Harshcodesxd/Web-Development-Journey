@@ -642,6 +642,19 @@ function removeFromCart() {
 
 
 function init() {
+  if (productContainer) {
+  fetchProducts(PRODUCTS_API);
+  fetchCategories();
+}
+
+
+
+loadProductPage();
+updateWishlistCount();
+loadWishListPage();
+updateCartCount();
+loadCart();
+
 if (categoryFilters) {
   categoryFilters.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -666,16 +679,6 @@ if (searchInput) {
   });
 }
 
-if (productContainer) {
-  fetchProducts(PRODUCTS_API);
-  fetchCategories();
-}
-
-loadProductPage();
-updateWishlistCount();
-loadWishListPage();
-updateCartCount();
-loadCart();
 
  }
 
