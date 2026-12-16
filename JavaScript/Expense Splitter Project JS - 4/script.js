@@ -1,8 +1,10 @@
 const BADGE_COLORS = ["#2F6B4F", "#3D5A80", "#8C5E58", "#6A7B76"];
 
 const MEMBERS_LOCALSTORAGE_KEY = "members"; //industry practise
-
+const memberList = document.getElementById("members-list");
 const addMemberForm = document.querySelector("#add-member-form");
+
+let allMembers = [];
 
 function getItem(key) {
   return JSON.parse(localStorage.getItem(key)) || [];
@@ -18,32 +20,46 @@ function getRandomBadgeColor() {
   return BADGE_COLORS[randomIndex];
 }
 
-
-
 addMemberForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const value = document.getElementById("member-name-input").value.trim();
+  let p = document.getElementById("member-error-msg")
+
   if (!value) {
+
+    p.textContent = "Please enter a name."
+    p.classList.remove("hidden")
     return;
   }
 
-  let members = getItem(MEMBERS_LOCALSTORAGE_KEY);
+  p.classList.add("hidden")
 
-  setItems(MEMBERS_LOCALSTORAGE_KEY, [...members,
-    { name: value, 
-      id: `mem_${Date.now()}` },
-  ]);
+  const isMemberAlreadyExist = allMembers.some(({name }) => name.toLowerCase() === value.toLowerCase()) // dono ko convert kiya lowercase m taki ki true false se check kr paye for avoiding dupicates.
+  if (isMemberAlreadyExist) {
+    p.textContent = "A Member with this name already exists."
+    p.classList.remove("hidden")
+    return;
+  }
+
+  p.classList.add("hidden")
+
+  allMembers = [...allMembers, { name: value, id: `mem_${Date.now()}` },];
+
+  setItems(MEMBERS_LOCALSTORAGE_KEY, allMembers);
+
 
   document.getElementById("member-name-input").value = "";
+  renderAll();
 });
 
 function renderMembers() {
-  const memberList = document.getElementById("members-list");
+
   memberList.innerHTML = "";
 
-  let members = getItem(MEMBERS_LOCALSTORAGE_KEY);
+  document.getElementById("members-count").textContent = `${allMembers.length} Members`
 
-  if (!members.length) {
+
+  if (!allMembers.length) {
     document.getElementById("members-empty").classList.remove("hidden");
     memberList.classList.add("hidden");
     return;
@@ -52,7 +68,7 @@ function renderMembers() {
   document.getElementById("members-empty").classList.add("hidden");
   memberList.classList.remove("hidden");
 
-  members.forEach(({ id, name }) => {
+  allMembers.forEach(({ id, name }) => {
     const badgeColor = getRandomBadgeColor();
     let li = document.createElement("li");
     li.className =
@@ -74,6 +90,70 @@ function renderMembers() {
 
     memberList.append(li);
   });
+
+  memberList.addEventListener("click", (e) => {
+    const remMemBtn = e.target.closest(".remove-member-btn");
+
+    if (!remMemBtn) return;
+
+    const id = remMemBtn.dataset.id;
+
+    allMembers = allMembers.filter(
+      ({ id: memId }) => memId !== id
+    );
+
+    setItems(MEMBERS_LOCALSTORAGE_KEY, allMembers);
+
+    renderAll();
+  });
+
 }
 
-renderMembers();
+
+const expenseMemberWarning = document.getElementById("expense-members-warning")
+const addExpenseForm = document.getElementById("add-expense-form")
+
+
+function renderAddExpense() {
+  if (allMembers.length < 2) { // mistake -> (!allMembers.length < 2) that why kam ni kr rha tha ye
+    expenseMemberWarning.classList.remove("hidden");
+    addExpenseForm.classList.add("hidden")
+  } else {
+    expenseMemberWarning.classList.add("hidden");
+    addExpenseForm.classList.remove("hidden")
+  }
+
+  let expensePayerSelect = document.getElementById("expense-payer-select")
+  let splitMembersContainer = document.getElementById("split-members-container")
+  expensePayerSelect.innerHTML = ""
+  splitMembersContainer.innerHTML = ""
+
+  allMembers.forEach(({ id, name }) => {
+    let option = document.createElement("option")
+    option.value = id;
+    option.value = name;
+    expensePayerSelect.append(option)
+
+    let label = document.createElement("label")
+    label.className = "flex items-center gap-2.5 text-xs font-sans text-ledger-ink cursor-pointer hover:bg-slate-100/60 px-2 py-2 rounded-sm select-none border border-transparent hover:border-ledger-border transition-colors min-h-[36px]"
+
+    label.innerHTML = `
+                  <input type="checkbox" value="${id}" class="split-member-checkbox rounded-sm text-ledger-forest accent-[#2F6B4F] cursor-pointer w-4 h-4 shrink-0" checked>
+                  <span class="truncate break-all min-w-0">${name}</span>
+                `
+
+                splitMembersContainer.append(label)
+  })
+}
+
+
+
+function renderAll() {
+  // like a init function
+  allMembers = getItem(MEMBERS_LOCALSTORAGE_KEY);
+  renderMembers();
+  renderAddExpense();
+
+}
+
+renderAll();
