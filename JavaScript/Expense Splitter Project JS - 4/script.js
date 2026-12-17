@@ -112,37 +112,48 @@ function renderMembers() {
     memberList.append(li);
   });
 
-  const remMemBtn = e.target.closest(".remove-member-btn");
+
 
   memberList.addEventListener("click", (e) => {
     e.stopPropagation()
-  
-    p.classList.add("hidden")
-if (!remMemBtn) return;
 
-    if(remMemBtn) {
+    const remMemBtn = e.target.closest(".remove-member-btn");
+
+    p.classList.add("hidden")
+
+    if (!remMemBtn) return;
 
     const id = remMemBtn.dataset.id;
+    
+    if (remMemBtn) {
 
-    const isExpRecordExist = expenses.some((exp) => {
-      if(exp.payer === id || exp.splitMember.includes(id)){
-        return exp;
+      
+
+      const isExpRecordExist = expenses.some(
+        (exp) => exp.payer === id || exp.splitMember.includes(id)
+      );
+
+      if (isExpRecordExist) {
+        p.textContent = 
+         "Cannot remvoe member include in recorded expenses. Remove their expenses first"
+     
+        p.classList.remove("hidden")
+
+        return;
       }
-    });
 
-    if(isExpRecordExist){
-      p.classList.remove("hidden")
-      p.textContent = "Cannot remvoe member include in recorded expenses. Remove their expenses first"
-      return;
-    }
   
-    console.log(isExpRecordExist);
-  }  
+    }
 
-    allMembers = allMembers.filter(({ id: memId }) => memId !== id);
+    allMembers = allMembers.filter(
+      ({ id: memId }) => memId !== id
+    );
+
     setItems(MEMBERS_LOCALSTORAGE_KEY, allMembers);
+
     renderAll();
   });
+  
 
   expensePayerSelect.innerHTML = "";
   splitMembersContainer.innerHTML = "";
@@ -306,7 +317,7 @@ function renderExpense() {
     const li = document.createElement("li");
 
     const splitMemberNames = splitMember.map((mem) => getNameById(mem)).join(", ") // for getting splitmembers
- // console.log(splitMemberNames);
+    // console.log(splitMemberNames);
 
 
     li.className = "py-3 px-1 hover:bg-slate-100/50 transition-colors"
@@ -349,10 +360,10 @@ function renderExpense() {
     e.stopPropagation();
 
     const dltExpBtn = e.target.closest(".delete-expense-btn");
-    
-    if(dltExpBtn) {
-      const id = dltExpBtn.dataset.id; 
-      expenses = expenses.filter(({ id : expId}) => expId !== id);
+
+    if (dltExpBtn) {
+      const id = dltExpBtn.dataset.id;
+      expenses = expenses.filter(({ id: expId }) => expId !== id);
       setItems(EXPENSE_LOCALSTORAGE_KEY, expenses)
 
       renderExpense()
