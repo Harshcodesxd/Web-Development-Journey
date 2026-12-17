@@ -9,9 +9,9 @@
 ## 📊 Learning Progress Dashboard
 
 ```
-Overall Progress: [████████████████░░░░░░░░░░░░░░░░░░░░░░] ~41% (56 / 138 Sessions)
-Current Status  : Phase 2 (JavaScript Mastery) Complete! Built JS Project 3 (Full Multi-Page Ecommerce Store)
-Next Up         : JS Expense Tracker Project ➔ Phase 3: React.js Deep Dive (Sessions 57 – 76)
+Overall Progress: [████████████████░░░░░░░░░░░░░░░░░░░░░░] ~41% (56 / 138 Sessions + 4 JS Projects)
+Current Status  : Phase 2 (JavaScript Mastery) Complete! Built 4 JS Projects (Todo List, MovieHub, Ecommerce Store, Expense Splitter)
+Next Up         : Phase 3: React.js Deep Dive (Sessions 57 – 76)
 ```
 
 | Module | Status | Total Lectures / Coverage | Key Highlights |
@@ -25,7 +25,7 @@ Next Up         : JS Expense Tracker Project ➔ Phase 3: React.js Deep Dive (Se
 | **7. JavaScript Project 1** | ✅ Completed | Sessions 44 – 45 | Interactive Todo List with DOM & Event Handling |
 | **8. Asynchronous JavaScript** | ✅ Completed | Sessions 46 – 51 | Event Loop, Callbacks, Promises, Async/Await, Fetch API, MovieHub (JS Project 2) |
 | **9. Advanced JS & OOP** | ✅ Completed | Sessions 52 – 56 | Classes, Prototypes, Inheritance, `call/apply/bind`, Ecommerce Store (JS Project 3) |
-| **10. React.js & Modern Frontend** | ⏳ *Up Next* | Sessions 57 – 76 | Hooks, React Router, Redux Toolkit/Zustand, React 19 *(after Expense Tracker)* |
+| **10. React.js & Modern Frontend** | ⏳ *Up Next* | Sessions 57 – 76 | Hooks, React Router, Redux Toolkit/Zustand, React 19 |
 | **11. Backend: Node.js & Express.js** | 📋 *Upcoming* | Sessions 77 – 95 | Libuv, Streams, REST APIs, MVC, JWT Auth, Security |
 | **12. Databases, Redis & DevOps** | 📋 *Upcoming* | Sessions 96 – 112 | MongoDB, Mongoose, Aggregations, Redis, Docker, CI/CD |
 | **13. Next.js Full Stack** | 📋 *Upcoming* | Sessions 113 – 126 | App Router, Server Components, Server Actions, Auth.js |
@@ -49,54 +49,27 @@ Next Up         : JS Expense Tracker Project ➔ Phase 3: React.js Deep Dive (Se
 ```plaintext
 Website practicle/
 ├── Html/
-│   ├── Lecture 4/                        # Headings, Paragraphs, Block vs Inline
-│   ├── Lecture 5/                        # Lists & Tables
-│   ├── Lecture 6/                        # HTML Forms & Inputs
-│   ├── Lecture 7/                        # Semantic Tags & Portfolio Exercise
-│   └── Html project nexus co/            # Project 1: Multi-page Streetwear Storefront (HTML)
+│   ├── Practice/                         # Lectures 4 – 7 (Tags, Lists, Tables, Forms, Semantics)
+│   └── Projects/
+│       └── 01 - NexusCo Storefront/      # Project 1: Multi-page Streetwear Storefront (HTML)
 ├── CSS/
-│   ├── Lecture 9/                        # CSS Syntax, Selectors, Combinators
-│   ├── Lecture 10/                       # Fonts, Text, Colors, Gradients, Backgrounds
-│   ├── Lecture 11/                       # CSS Box Model (Margin, Padding, Border)
-│   ├── lecture 12/                       # Display, Position (Relative/Absolute), Units
-│   ├── Lecture 13/                       # Flexbox Properties & Layouts
-│   ├── Lecture 17 (Grid)/                # CSS Grid, Template Columns, auto-fit/auto-fill
-│   ├── Lecture 18 (animation)/           # Transitions, Transforms (@keyframes)
-│   ├── lecture 20 (Responsiveness)/      # Media Queries & Mobile-First Design
-│   └── CSS project nexus co/             # Project 2: Styled NexusCo Streetwear Storefront
+│   ├── Practice/                         # Lectures 9 – 20 (Selectors, Box Model, Flexbox, Grid, Animations)
+│   ├── Projects/
+│   │   └── 01 - NexusCo Storefront/      # Project 2: Styled NexusCo Streetwear Storefront
+│   └── fonts/                            # Local RobotoSlab Font Assets
 ├── Tailwind/
-│   ├── Lecturec 22/                      # Tailwind Setup (CLI & Utility classes)
-│   ├── Lecture 23/                       # Responsive Navbar & Grid with Tailwind
-│   └── Tailwind Project/                 # Responsive Blog & Landing Page
+│   ├── Practice/                         # Lectures 22 – 23 (Tailwind CLI, Utilities & Responsive Grids)
+│   └── Projects/
+│       └── 01 - Blog & Landing Page/     # Responsive Blog & Landing Page
 ├── Git & Github/
-│   ├── Lecture 26/                       # Git Init, Add, Commit, Status, Log
-│   ├── Lecture 27/                       # Remote Repos, Push, Pull, .gitignore
-│   └── Lecture 28/                       # Branching & Workflow Basics
+│   └── Practice/                         # Lectures 26 – 28 (Git Init, Commits, Remotes & Branching)
 ├── JavaScript/
-│   ├── Lecture 29 - Js foundation/       # Variables (let/const/var), Primitives, Operators
-│   ├── Lecture 30 - conditionals/        # If-else, Switch, Loops & Conditionals
-│   ├── Lecture 31 - Loops & functions/   # Function Declarations, Expressions, Arrow Functions
-│   ├── Lecture 32 - Math, string, Array/ # String/Number/Math Built-ins & Array Methods
-│   ├── Lecture 33 - Objects/             # Object Keys, Destructuring, Spread/Rest
-│   ├── lecture 34 - Map, Filter, Reduce/ # Higher-Order Array Methods & Immutability
-│   ├── Lecture 35 - Scope & Lexical/     # Global/Function/Block Scope, Scope Chain
-│   ├── lecture 36 - Execution Context/   # Creation/Execution Phase, Call Stack, Hoisting
-│   ├── Lecture 37 - Closures/            # Closures, Data Privacy, Practical Use Cases
-│   ├── Lecture 38 - this & coercion/     # 'this' Keyword Binding & Type Coercion Rules
-│   ├── Lecture 39 - DOM Manipulation/    # DOM Tree, Selectors, Element Creation & Styling
-│   ├── Lecture 40 & 41 - DOM Events/     # Event Listeners, Bubbling/Capturing, Form Validation
-│   ├── Lecture 42,43 - JS Project 1/     # Project 3: Interactive Todo List Application
-│   ├── lecture 44 - Async JS/            # Event Loop, Call Stack, Web APIs, setTimeout
-│   ├── lecture 45 - Callbacks/           # Higher Order Functions, Callback Hell
-│   ├── Lecture 46 - Promises/            # Promise Chaining, Inversion of Control Resolution
-│   ├── Lecture 47 - Async Await/         # async/await, Promise Methods, try/catch Error Handling
-│   ├── Lecture 48 - Browser Storage & Fetch/ # localStorage, BOM, Fetch API & XMLHttpRequest
-│   ├── Lecture 49 - Doubt Class/         # JavaScript Concepts Practice & Doubt Resolution
-│   ├── Lecture 50,51 - MovieHub Project/ # Project 4: MovieHub Search App (OMDb API)
-│   ├── Lecture 52 - classes in js/       # ES6 Classes, Constructors, Static & Instance Methods
-│   ├── Lecture 53 - Prototype Chain/     # Prototypes, __proto__, Object.getPrototypeOf
-│   ├── Lecture 54 - Inheritance & Binding/ # extends, super(), call, apply & bind
-│   └── Lecture 55, 56, 57 - Ecommerce Project/ # Project 5: Multi-Page Ecommerce Store (DummyJSON API + Cart & Wishlist)
+│   ├── Practice/                         # Lectures 29 – 54 (JS Foundations, DOM, Async JS & OOP)
+│   └── Projects/                         # All Vanilla JavaScript Projects
+│       ├── 01 - Todo List/               # Project 1 (Lec 42-43): Interactive Todo App
+│       ├── 02 - MovieHub/                # Project 2 (Lec 50-51): Film Search App (OMDb API)
+│       ├── 03 - Ecommerce Store/         # Project 3 (Lec 55-57): Multi-Page Store (DummyJSON API)
+│       └── 04 - Expense Splitter/        # Project 4: Shared Expense Ledger & Settlement App
 └── pdfs/                                 # Class Reference PDFs, Cheatsheets & Homework Notes
 ```
 
@@ -104,26 +77,44 @@ Website practicle/
 
 ## 🌟 Featured Projects Built
 
-### 1. 🧢 [NexusCo Streetwear Storefront](file:///c:/Users/minem/Desktop/web%20dev%20coding%20learning/Website%20practicle/CSS/CSS%20project%20nexus%20co/index.html)
+### 1. 🧢 [NexusCo Streetwear Storefront](./CSS/Projects/01%20-%20NexusCo%20Storefront/index.html)
 * **Tech:** Semantic HTML5, CSS3, Flexbox & Grid
 * **Features:** Multi-page storefront, promotional hero section, product catalog, individual product details, responsive contact form, and shopping cart design.
+* **Links:** [Live Demo](https://nexusco-html-css.vercel.app) · [GitHub Repo](https://github.com/Harshcodesxd/NexusCo-Streetwear)
 
-### 2. 🎨 [Tailwind CSS Landing & Blog Layout](file:///c:/Users/minem/Desktop/web%20dev%20coding%20learning/Website%20practicle/Tailwind/Tailwind%20Project/index.html)
+### 2. 🎨 [Harshit.dev — Portfolio & Blog Layout (Tailwind CSS)](./Tailwind/Projects/01%20-%20Blog%20%26%20Landing%20Page/index.html)
 * **Tech:** Tailwind CSS, PostCSS, Responsive Design
-* **Features:** Modern utility-first architecture, customized color palette, responsive navbar, grid layouts, and card components.
+* **Features:** Personal portfolio and blog layout with automatic dark/light mode support, smooth animations, responsive navbar, and project showcase.
+* **Links:** [Live Demo](https://harshit-thakral.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/portfolio-tailwind)
 
-### 3. 📝 [Interactive Todo List App (JS Project 1)](file:///c:/Users/minem/Desktop/web%20dev%20coding%20learning/Website%20practicle/JavaScript/Lecture%2042,43%20-%20JS%20-%20Project%201%20%20todo%20list/index.html)
+### 3. 📝 [Interactive Todo List App (JS Project 1)](./JavaScript/Projects/01%20-%20Todo%20List/index.html)
 * **Tech:** Vanilla JavaScript (ES6+), DOM APIs, CSS
 * **Features:** Dynamic task creation, status toggles, deletion, event delegation, and real-time DOM updates.
+* **Links:** [Live Demo](https://todolist-javascript-1st.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/TodoList-JavaScript-)
 
-### 4. 🎬 [MovieHub — Film & Series Search App (JS Project 2)](file:///c:/Users/minem/Desktop/web%20dev%20coding%20learning/Website%20practicle/JavaScript/Lecture%2050,51%20-%20MovieHub%20Project/index.html)
+### 4. 🎬 [MovieHub — Film & Series Search App (JS Project 2)](./JavaScript/Projects/02%20-%20MovieHub/index.html)
 * **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, OMDb API, CSS Animations
 * **Features:** Real-time movie/series search, responsive poster grid with fallbacks, URL query parameter routing (`?id=imdbID`), and dedicated movie details page.
 * **Links:** [Live Demo](https://movie-hub-js-2nd.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/movie-hub)
 
-### 5. 🛒 [Store — Multi-Page Ecommerce Web App (JS Project 3)](file:///c:/Users/minem/Desktop/web%20dev%20coding%20learning/Website%20practicle/JavaScript/Lecture%2055,%2056,%2057%20-%20Ecommerce%20Project/index.html)
+### 5. 🛒 [Store — Multi-Page Ecommerce Web App (JS Project 3)](./JavaScript/Projects/03%20-%20Ecommerce%20Store/index.html)
 * **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, DummyJSON API, `localStorage`
 * **Features:** Multi-page storefront (`index.html`, `product-details.html`, `wishlist.html`, `cart.html`), live API product catalog & category filters with event delegation, real-time search, INR conversion (`₹`), persistent `localStorage` Wishlist & Cart with live header badge counters, quantity controls, cross-adding between Cart & Wishlist, and dynamic Order Summary calculation.
+* **Links:** [Live Demo](https://ecommerce-js-alpha.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/Ecommerce-Project)
+
+### 6. 💸 [Expense Splitter — Shared Ledger & Settlement Sheet (JS Project 4)](./JavaScript/Projects/04%20-%20Expense%20Splitter/index.html)
+* **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, `localStorage`
+* **Features:** Group member management with duplicate & active-expense removal guards, custom split selection (`Select All` / `Clear`), live validation hints, INR (`₹`) per-person split ledger, real-time net balance calculation (`paid - owed`), and `localStorage` persistence.
+* **Links:** [Live Demo](https://expense-splitter-js-4.vercel.app) · [GitHub Repo](https://github.com/Harshcodesxd/expense-splitter)
+
+### 🌐 Other Hosted Projects ([GitHub Profile](https://github.com/Harshcodesxd?tab=repositories))
+
+| Project | Description | Live Demo | GitHub Repo |
+| :--- | :--- | :---: | :---: |
+| **PS5 Controller Landing Page** | Interactive showcase with theme-switching slider | [Live](https://ps5-controller-landing-page.vercel.app) | [Repo](https://github.com/Harshcodesxd/ps5-controller-landing-page-Demo-) |
+| **BG Remover** | Free image background remover (JPG, PNG, WebP) | [Live](https://freebgremover.vercel.app/) | [Repo](https://github.com/Harshcodesxd/bg-remover) |
+| **iloveAgents** | Community AI agents showcase | [Live](https://iloveagents.vercel.app/) | [Repo](https://github.com/Harshcodesxd/iloveAgents) |
+| **Personal Portfolio (HTML/CSS)** | First portfolio built from scratch (`Html/Practice/Lecture 7`) | — | [Repo](https://github.com/Harshcodesxd/Personal-Portfolio-Website-HTML-CSS) |
 
 ---
 
@@ -150,7 +141,7 @@ Website practicle/
 - [x] **Week 15:** Classes, Constructor Functions, Prototypes, Prototype Chain, Inheritance & `call`/`apply`/`bind`
 - [x] **Week 15:** **JS Project 2 (MovieHub)** — Search & Details App with OMDb API
 - [x] **Week 16:** **JS Project 3 (Ecommerce Store)** — Multi-page Storefront, DummyJSON API, Cart & Wishlist (`localStorage`)
-- [ ] **Bonus Practice:** **JS Expense Tracker** — *Next Destination* 🎯
+- [x] **Bonus Practice:** **JS Expense Splitter (Project 4)** — Shared Expense Ledger & Net Balance Calculator (`localStorage`)
 
 ### Phase 3: Modern Frontend with React.js (Sessions 57 – 76) ⏳
 - [ ] **Week 16 – 17:** React Architecture, Vite Setup, JSX, Functional Components, Props & `useState`
@@ -189,7 +180,7 @@ Website practicle/
 ### 2. JavaScript Practice Files
 Ensure [Node.js](https://nodejs.org/) is installed on your system. Run any file using:
 ```bash
-node "JavaScript/Lecture 47 - Async Await, Promise Methods, Error handling/index.js"
+node "JavaScript/Practice/Lecture 47 - Async Await, Promise Methods, Error handling/index.js"
 ```
 
 ---
