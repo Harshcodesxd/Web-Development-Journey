@@ -466,3 +466,41 @@ function renderAll() {
 }
 
 renderAll();
+
+
+
+const clearAllDefault = document.getElementById("clear-all-default");
+const clearAllConfirm = document.getElementById("clear-all-confirm");
+const clearAllBtn = document.getElementById("clear-all-btn");
+const confirmClearBtn = document.getElementById("confirm-clear-btn");
+const cancelClearBtn = document.getElementById("cancel-clear-btn");
+
+function toggleClearConfirm(showConfirm) {
+  clearAllDefault.classList.toggle("hidden", showConfirm);
+  clearAllConfirm.classList.toggle("hidden", !showConfirm);
+  clearAllConfirm.classList.toggle("flex", showConfirm);
+}
+
+clearAllBtn.addEventListener("click", () => {
+  toggleClearConfirm(true);
+});
+
+cancelClearBtn.addEventListener("click", () => {
+  toggleClearConfirm(false);
+});
+
+confirmClearBtn.addEventListener("click", () => {
+  localStorage.removeItem(MEMBERS_LOCALSTORAGE_KEY);
+  localStorage.removeItem(EXPENSE_LOCALSTORAGE_KEY);
+  allMembers = [];
+  expenses = [];
+
+  document.getElementById("member-name-input").value = "";
+  p.classList.add("hidden");
+  addExpenseFormReset();
+
+  renderAll();
+  expenseMemberWarning.classList.remove("hidden");
+  addExpenseForm.classList.add("hidden");
+  toggleClearConfirm(false);
+});
