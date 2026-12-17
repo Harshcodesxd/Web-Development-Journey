@@ -124,25 +124,25 @@ function renderMembers() {
     if (!remMemBtn) return;
 
     const id = remMemBtn.dataset.id;
-    
+
     if (remMemBtn) {
 
-      
+
 
       const isExpRecordExist = expenses.some(
         (exp) => exp.payer === id || exp.splitMember.includes(id)
       );
 
       if (isExpRecordExist) {
-        p.textContent = 
-         "Cannot remvoe member include in recorded expenses. Remove their expenses first"
-     
+        p.textContent =
+          "Cannot remove member include in recorded expenses. Remove their expenses first"
+
         p.classList.remove("hidden")
 
         return;
       }
 
-  
+
     }
 
     allMembers = allMembers.filter(
@@ -153,7 +153,7 @@ function renderMembers() {
 
     renderAll();
   });
-  
+
 
   expensePayerSelect.innerHTML = "";
   splitMembersContainer.innerHTML = "";
@@ -187,6 +187,8 @@ function renderMembers() {
   }
 
   validateAddExpenseForm();
+  renderBalanace();
+
 }
 
 let isValid = false;
@@ -353,6 +355,8 @@ function renderExpense() {
 
     expensesList.append(li)
 
+    renderBalanace()
+
   });
 
 
@@ -377,8 +381,79 @@ function renderExpense() {
 }
 
 
+const balanceList = document.getElementById("balances-list")
+const balancesHelperText = document.getElementById("balances-helper-text")
+const balancesEmpty = document.getElementById("balances-empty")
+
+function renderBalanace() {
+  balanceList.innerHTML = ""
+
+  if (!allMembers.length) {
+    balanceList.classList.add("hidden")
+    balancesHelperText.classList.add("hidden")
+    balancesEmpty.classList.remove("hidden")
+    return
+  }
+
+  balanceList.classList.remove("hidden")
+  balancesHelperText.classList.remove("hidden")
+  balancesEmpty.classList.add("hidden")
+
+  allMembers.map(({ id, name }) => {
+
+    let paid = 0;
+    let owed = 0;
 
 
+
+    expenses.forEach(({amount, splitMember , payer}) => {
+        const expAmount = Number(amount);
+      if(payer === id) {
+        paid = paid + expAmount
+      }
+      if(splitMember.includes(id) && splitMember.length > 0) {
+        owed = owed + expAmount/splitMember.length;
+
+      } 
+
+
+    })
+
+
+    let net = paid - owed;
+    let statusElement = `<span class="text-ledger-muted">settled up</span>`
+
+    if (net > 0) {
+      statusElement = ` <span class="text-ledger-forest font-medium">gets back ₹${net.toFixed(2)}</span>`
+    } else if (net < 0) {
+      statusElement = `  <span class="text-ledger-rust font-medium">owes ₹${net.toFixed(2)}</span>`
+    }
+
+
+
+    const li = document.createElement("li")
+    li.className = "flex items-center justify-between py-2.5 px-1 hover:bg-slate-100/50 transition-colors gap-3"
+
+    li.innerHTML = `  <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-medium text-white shrink-0 select-none" style="background-color: #2F6B4F;">
+                     ${name[0].toUpperCase()}
+                   
+                  </span>
+                  <span class="font-sans text-sm font-medium text-ledger-ink truncate break-words">${name}</span>
+                </div>
+                <div class="font-mono text-sm shrink-0 ml-2 text-right">
+                 ${statusElement}
+                </div>
+              </li> 
+              `
+
+
+    balanceList.append(li)
+  });
+
+
+
+}
 
 
 function renderAll() {
@@ -386,6 +461,8 @@ function renderAll() {
   allMembers = getItem(MEMBERS_LOCALSTORAGE_KEY);
   renderMembers();
   renderExpense();
+  renderBalanace();
+
 }
 
 renderAll();
