@@ -77,44 +77,35 @@ Website practicle/
 
 ## 🌟 Featured Projects Built
 
-### 1. 🧢 [NexusCo Streetwear Storefront](./CSS/Projects/01%20-%20NexusCo%20Storefront/index.html)
-* **Tech:** Semantic HTML5, CSS3, Flexbox & Grid
-* **Features:** Multi-page storefront, promotional hero section, product catalog, individual product details, responsive contact form, and shopping cart design.
-* **Links:** [Live Demo](https://nexusco-html-css.vercel.app) · [GitHub Repo](https://github.com/Harshcodesxd/NexusCo-Streetwear)
-
-### 2. 🎨 [Harshit.dev — Portfolio & Blog Layout (Tailwind CSS)](./Tailwind/Projects/01%20-%20Blog%20%26%20Landing%20Page/index.html)
-* **Tech:** Tailwind CSS, PostCSS, Responsive Design
-* **Features:** Personal portfolio and blog layout with automatic dark/light mode support, smooth animations, responsive navbar, and project showcase.
-* **Links:** [Live Demo](https://harshit-thakral.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/portfolio-tailwind)
-
-### 3. 📝 [Interactive Todo List App (JS Project 1)](./JavaScript/Projects/01%20-%20Todo%20List/index.html)
-* **Tech:** Vanilla JavaScript (ES6+), DOM APIs, CSS
-* **Features:** Dynamic task creation, status toggles, deletion, event delegation, and real-time DOM updates.
-* **Links:** [Live Demo](https://todolist-javascript-1st.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/TodoList-JavaScript-)
-
-### 4. 🎬 [MovieHub — Film & Series Search App (JS Project 2)](./JavaScript/Projects/02%20-%20MovieHub/index.html)
-* **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, OMDb API, CSS Animations
-* **Features:** Real-time movie/series search, responsive poster grid with fallbacks, URL query parameter routing (`?id=imdbID`), and dedicated movie details page.
-* **Links:** [Live Demo](https://movie-hub-js-2nd.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/movie-hub)
-
-### 5. 🛒 [Store — Multi-Page Ecommerce Web App (JS Project 3)](./JavaScript/Projects/03%20-%20Ecommerce%20Store/index.html)
-* **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, DummyJSON API, `localStorage`
-* **Features:** Multi-page storefront (`index.html`, `product-details.html`, `wishlist.html`, `cart.html`), live API product catalog & category filters with event delegation, real-time search, INR conversion (`₹`), persistent `localStorage` Wishlist & Cart with live header badge counters, quantity controls, cross-adding between Cart & Wishlist, and dynamic Order Summary calculation.
-* **Links:** [Live Demo](https://ecommerce-js-alpha.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/Ecommerce-Project)
-
-### 6. 💸 [Expense Splitter — Shared Ledger & Settlement Sheet (JS Project 4)](./JavaScript/Projects/04%20-%20Expense%20Splitter/index.html)
+### 1. 💸 [Expense Splitter — Shared Ledger & Settlement Sheet (JS Project 4)](./JavaScript/Projects/04%20-%20Expense%20Splitter/index.html)
 * **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, `localStorage`
 * **Features:** Group member management with duplicate & active-expense removal guards, custom split selection (`Select All` / `Clear`), live validation hints, INR (`₹`) per-person split ledger, real-time net balance calculation (`paid - owed`), and `localStorage` persistence.
 * **Links:** [Live Demo](https://expense-splitter-js-4.vercel.app) · [GitHub Repo](https://github.com/Harshcodesxd/expense-splitter)
 
-### 🌐 Other Hosted Projects ([GitHub Profile](https://github.com/Harshcodesxd?tab=repositories))
+### 2. 🛒 [Store — Multi-Page Ecommerce Web App (JS Project 3)](./JavaScript/Projects/03%20-%20Ecommerce%20Store/index.html)
+* **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, DummyJSON API, `localStorage`
+* **Features:** Multi-page storefront (`index.html`, `product-details.html`, `wishlist.html`, `cart.html`), live API product catalog & category filters with event delegation, real-time search, INR conversion (`₹`), persistent `localStorage` Wishlist & Cart with live header badge counters, quantity controls, cross-adding between Cart & Wishlist, and dynamic Order Summary calculation.
+* **Links:** [Live Demo](https://ecommerce-js-alpha.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/Ecommerce-Project)
 
-| Project | Description | Live Demo | GitHub Repo |
-| :--- | :--- | :---: | :---: |
-| **PS5 Controller Landing Page** | Interactive showcase with theme-switching slider | [Live](https://ps5-controller-landing-page.vercel.app) | [Repo](https://github.com/Harshcodesxd/ps5-controller-landing-page-Demo-) |
-| **BG Remover** | Free image background remover (JPG, PNG, WebP) | [Live](https://freebgremover.vercel.app/) | [Repo](https://github.com/Harshcodesxd/bg-remover) |
-| **iloveAgents** | Community AI agents showcase | [Live](https://iloveagents.vercel.app/) | [Repo](https://github.com/Harshcodesxd/iloveAgents) |
-| **Personal Portfolio (HTML/CSS)** | First portfolio built from scratch (`Html/Practice/Lecture 7`) | — | [Repo](https://github.com/Harshcodesxd/Personal-Portfolio-Website-HTML-CSS) |
+### 3. 🎬 [MovieHub — Film & Series Search App (JS Project 2)](./JavaScript/Projects/02%20-%20MovieHub/index.html)
+* **Tech:** Vanilla JavaScript (ES6+), Tailwind CSS, OMDb API, CSS Animations
+* **Features:** Real-time movie/series search, responsive poster grid with fallbacks, URL query parameter routing (`?id=imdbID`), and dedicated movie details page.
+* **Links:** [Live Demo](https://movie-hub-js-2nd.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/movie-hub)
+
+### 4. 📝 [Interactive Todo List App (JS Project 1)](./JavaScript/Projects/01%20-%20Todo%20List/index.html)
+* **Tech:** Vanilla JavaScript (ES6+), DOM APIs, CSS
+* **Features:** Dynamic task creation, status toggles, deletion, event delegation, and real-time DOM updates.
+* **Links:** [Live Demo](https://todolist-javascript-1st.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/TodoList-JavaScript-)
+
+### 5. 🎨 [Harshit.dev — Portfolio & Blog Layout (Tailwind CSS)](./Tailwind/Projects/01%20-%20Blog%20%26%20Landing%20Page/index.html)
+* **Tech:** Tailwind CSS, PostCSS, Responsive Design
+* **Features:** Personal portfolio and blog layout with automatic dark/light mode support, smooth animations, responsive navbar, and project showcase.
+* **Links:** [Live Demo](https://harshit-thakral.vercel.app/) · [GitHub Repo](https://github.com/Harshcodesxd/portfolio-tailwind)
+
+### 6. 🧢 [NexusCo Streetwear Storefront (HTML & CSS)](./CSS/Projects/01%20-%20NexusCo%20Storefront/index.html)
+* **Tech:** Semantic HTML5, CSS3, Flexbox & Grid
+* **Features:** Multi-page storefront, promotional hero section, product catalog, individual product details, responsive contact form, and shopping cart design.
+* **Links:** [Live Demo](https://nexusco-html-css.vercel.app) · [GitHub Repo](https://github.com/Harshcodesxd/NexusCo-Streetwear)
 
 ---
 
