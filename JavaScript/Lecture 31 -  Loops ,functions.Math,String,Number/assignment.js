@@ -120,16 +120,16 @@
 
 // que 13  Create a function that takes a number and checks whether it is even or odd.
 
-// function checkEvenOdd(num) {
-//     if(num % 2 === 0){
-//         console.log("EVEN");
-//     }
-//     else {
-//         console.log("ODD");
-//     }
-// }
+function checkEvenOdd(num) {
+    if(num % 2 === 0){
+        console.log("EVEN");
+    }
+    else {
+        console.log("ODD");
+    }
+}
 
-// checkEvenOdd(4)
+checkEvenOdd(4)
 
 
 // que 14 Create a function that takes a number and returns its square.
