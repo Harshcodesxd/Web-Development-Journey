@@ -336,7 +336,7 @@ function renderExpense() {
                           ₹${amount}
                         </span>
                         <span class="font-mono text-xs text-ledger-muted">
-                          (₹${amount / splitMember.length} / person)
+                          (₹${(amount / splitMember.length).toFixed(2)} / person)
                         </span>
                       </div>
                     </div>
