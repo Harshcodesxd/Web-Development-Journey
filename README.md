@@ -180,3 +180,9 @@ node "JavaScript/Practice/Lecture 47 - Async Await, Promise Methods, Error handl
 * Code daily and build projects along with theory.
 * Maintain clean commits with descriptive messages.
 * Keep pushing code consistently to GitHub!
+
+---
+
+## 🔗 Find me
+
+[Portfolio](https://harshit-thakral.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/Harshit-thakral/) · [X (@harshcodesxd)](https://x.com/harshcodesxd) · [GitHub](https://github.com/Harshcodesxd?tab=repositories)
