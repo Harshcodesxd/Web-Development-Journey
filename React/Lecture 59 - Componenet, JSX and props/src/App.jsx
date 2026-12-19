@@ -1,11 +1,17 @@
 
 
 
+import Body from "./components/Body";
 import Footer2, { Footer } from "./components/Footer";
 import Navbar from "./components/Navbar"; //IMPORT KIYA JISKO EXPORT KRAYA THA
 import { Product } from "./components/Product";
 import Products from "./components/Products";
 
+
+const user = {
+  name : "Harshit",
+  isLoggedIn : true
+}
 
 const products = [
   {
@@ -29,9 +35,9 @@ function App() {
 
   return (
     <div>
-      <Navbar />
+      <Navbar user={user} />
       <Products products={products}/>
-
+      <Body/>
       <Footer/>
 </div>
   );
