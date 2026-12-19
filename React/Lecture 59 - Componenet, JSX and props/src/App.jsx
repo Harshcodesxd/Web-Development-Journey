@@ -4,6 +4,7 @@
 import Footer2, { Footer } from "./components/Footer";
 import Navbar from "./components/Navbar"; //IMPORT KIYA JISKO EXPORT KRAYA THA
 import { Product } from "./components/Product";
+import Products from "./components/Products";
 
 
 const products = [
@@ -27,16 +28,12 @@ function App() {
   //functional component
 
   return (
-    <>
+    <div>
       <Navbar />
-      <div style={{backgroundColor : "white", color:"black"}}>
-     {products.map(({title, price  , i}) => {                 // i = index  // we will use map coz forEach doesn't return anything it returns undefiend
-        return <Product key={i} title={title} price={price} />
-      })}
-      </div>
+      <Products products={products}/>
 
       <Footer/>
-</>
+</div>
   );
 }
 

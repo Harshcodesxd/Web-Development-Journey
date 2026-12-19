@@ -186,3 +186,4 @@ node "JavaScript/Practice/Lecture 47 - Async Await, Promise Methods, Error handl
 ## 🔗 Find me
 
 [Portfolio](https://harshit-thakral.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/Harshit-thakral/) · [X (@harshcodesxd)](https://x.com/harshcodesxd) · [GitHub](https://github.com/Harshcodesxd?tab=repositories)
+![alt text](image.png)
