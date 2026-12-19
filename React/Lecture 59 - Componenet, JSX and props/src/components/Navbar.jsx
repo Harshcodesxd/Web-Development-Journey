@@ -1,4 +1,4 @@
-function Navbar({ user }) {
+function Navbar({ user = {isLoggedIn: false , name: "Anonymous"} }) {
   const { isLoggedIn, name } = user;
   return (
     <ul>
