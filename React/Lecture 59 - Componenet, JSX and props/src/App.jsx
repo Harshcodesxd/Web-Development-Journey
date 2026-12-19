@@ -1,26 +1,43 @@
-function Navbar() {
-  return(
-    <ul>
-      <li>Home</li>
-      <li>Shop</li>
-      <li>About us</li>
-      <li>Login</li>
-    </ul>
-  )
-}
 
 
 
+import Footer2, { Footer } from "./components/Footer";
+import Navbar from "./components/Navbar"; //IMPORT KIYA JISKO EXPORT KRAYA THA
+import { Product } from "./components/Product";
 
-function App() { //functional component
+
+const products = [
+  {
+    title : "Nike AIR 1 (My-Choice)",
+    price : 19999
+  },
+  {
+    title : "Puma AIR 60",
+    price : 1592
+  },
+  {
+    title : "NIKE 1st Copy",
+    price : 199
+  },
+  
+]
+
+
+function App() {
+  //functional component
 
   return (
     <>
-      <Navbar></Navbar>
+      <Navbar />
+      <div style={{backgroundColor : "white", color:"black"}}>
+     {products.map(({title, price  , i}) => {                 // i = index  // we will use map coz forEach doesn't return anything it returns undefiend
+        return <Product key={i} title={title} price={price} />
+      })}
+      </div>
 
-      <h1>HII</h1>
-    </>
-  )
+      <Footer/>
+</>
+  );
 }
 
-export default App
+export default App;
