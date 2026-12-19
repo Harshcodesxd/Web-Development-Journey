@@ -1,10 +1,12 @@
 function Navbar({ user }) {
+  const { isLoggedIn, name } = user;
   return (
     <ul>
       <li>Home</li>
       <li>Shop</li>
       <li>About us</li>
-      <li>{user.isLoggedIn ? user.name : "login"}</li>  {/* Conditional Rendering */}
+      <li>{isLoggedIn ? name : "login"}</li>         {/* Conditional Rendering  */}
+     
     </ul>
   );
 }
