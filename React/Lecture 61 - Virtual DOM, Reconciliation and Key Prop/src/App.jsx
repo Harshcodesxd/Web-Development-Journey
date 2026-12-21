@@ -1,16 +1,21 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
 function App() {
- 
+  const [count, setCount] = useState(0);
+
   return (
     <>
-     <h2>Lecture 61 - Virtual DOM, Reconciliation and Key Prop</h2>
+      <h1>Wsp!</h1>
     </>
-  )
+  );
 }
 
-export default App
+console.log(
+  <h1 id="1">
+    <p>im React element</p>
+    <p>Hiiee</p>
+  </h1>
+);
+
+export default App;
