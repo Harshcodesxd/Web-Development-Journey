@@ -1,32 +1,53 @@
-import React from 'react'
+import React, { useState } from "react";
 
 function Todo() {
 
-    let value = ""
-    
+  // let value = "";
+
+  let [value , setValue] = useState("")
+  let [todos, setTodos] = useState([]);
+  // let todos = ["todo 1", "todo 2", "todo 3"];
+
+  
+
   function printValue(e) {
     // console.log(e.target);
     // console.log(e.currentTarget);
     // console.log(e.target.value);
-    value = e.target.value
-}
+    // value = e.target.value;
+    setValue(e.target.value);
+  }
 
-function addTodo(e) {
+  function addTodo(e) {
     e.preventDefault();
-    console.log(value);
-}
+    // todos.push(value);
+    if(!value.trim()) {
+      return;
+    }
+
+    setTodos((prev) => {
+      return [...prev, value]
+    })
+
+    setValue("")
+  }
 
   return (
-
     <div>
       <h1>Todo</h1>
       <form onSubmit={addTodo}>
-        <input type="text" onChange={printValue} /> {/* eventlistner ki jagah onChange use kiya hmne bs || can use onInput too but we prefer onChange*/}
+        <input value={value} type="text" onChange={printValue} />{" "}
+        {/* eventlistner ki jagah onChange use kiya hmne bs || can use onInput too but we prefer onChange*/}
         <button>Add</button>
       </form>
-    </div>
 
+      <ul>
+        {todos.map((todo) => (
+          <li>{todo}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-export default Todo
+export default Todo;
