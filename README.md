@@ -172,18 +172,18 @@ Website practicle/
 Ensure [Node.js](https://nodejs.org/) is installed on your system. Run any file using:
 ```bash
 node "JavaScript/Practice/Lecture 47 - Async Await, Promise Methods, Error handling/index.js"
-```
+``` 
 
----
+--- 
 
 ## 🎯 Personal Commitment & Notes
 * Code daily and build projects along with theory.
 * Maintain clean commits with descriptive messages.
 * Keep pushing code consistently to GitHub!
 
----
+--- 
 
 ## 🔗 Find me
 
 [Portfolio](https://harshit-thakral.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/Harshit-thakral/) · [X (@harshcodesxd)](https://x.com/harshcodesxd) · [GitHub](https://github.com/Harshcodesxd?tab=repositories)
-![alt text](image.png)
+![alt text](image.png) 
