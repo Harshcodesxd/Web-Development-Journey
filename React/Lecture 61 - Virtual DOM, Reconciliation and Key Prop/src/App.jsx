@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import Key from "./components/Key";
 
 function Counter() {
   const [count, setCount] = useState(0);
@@ -17,9 +18,9 @@ function App() {
 /* tag switch hoga to it will destory 1st then rebuild niche example h isko explain krne k liye. */
   return (
     <div>
-      <h2>Hii</h2>
-      <h2>Hello</h2>
-      {changeTag ? (
+    {/*   <h2>Hii</h2>
+      <h2>Hello</h2> */}
+   {/*    {changeTag ? (
         <div>
           <p>Div Tag</p>
           <Counter />
@@ -29,10 +30,22 @@ function App() {
           <p>Section Tag</p>
           <Counter />
         </section>
-      )}
+      )} */} 
+ {/*      <div className={changeTag ? "active" : "inactive"}>
+        <Counter />
+      </div> */}
 
-      <button onClick={() => setChangeTag((prev) => !prev)}>Change Tag</button>
+    {/* {
+      changeTag ? <Counter /> : <h1>mai hu DON</h1>
+    } */}
 
+    {/*  {
+      changeTag ? <Counter key={1} /> : <Counter key={2} />
+    } */}{/* we can reset using keys  || key tells that he different am differen t*/}
+
+      {/* <button onClick={() => setChangeTag((prev) => !prev)}>Change Tag</button> */}
+
+      <Key/>
     </div>
   );
 }
