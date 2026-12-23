@@ -12,6 +12,8 @@ function ControlledComponent() {
     console.log(form);
   }
 
+  console.log("re rendered");
+
   function handleInput(e) {
     const {value ,name} = e.target;
     setForm((prev) => ({...prev, [name] : value}))
@@ -19,7 +21,7 @@ function ControlledComponent() {
 
   return (
     <div>
-      <h1>Form in React(ControlledComponent)</h1>
+      <h2>Form in React(ControlledComponent) - {form.name}</h2>
       <form action="" onSubmit={signup}>
         <label htmlFor="name">Name :</label>
         <input
@@ -27,6 +29,8 @@ function ControlledComponent() {
           name="name"
           id="name"
           onInput={handleInput}
+          value={form.name} /* when we use value so think its a controlled componenet */
+          
         />
         {/* way to get the data */}
         <br />
