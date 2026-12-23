@@ -1,13 +1,11 @@
-import { useState } from 'react'
-import './App.css'
+import ControlledComponent from "./components/ControlledComponent";
 
 function App() {
-  
   return (
-    <>
-      
-    </>
-  )
+    <div>
+      <ControlledComponent />
+    </div>
+  );
 }
 
-export default App
+export default App;
