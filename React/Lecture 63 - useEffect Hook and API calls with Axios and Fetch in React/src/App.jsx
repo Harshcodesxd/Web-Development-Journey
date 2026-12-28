@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import axios from "axios"
 
 function Timer() {
   /* example of backend se every 2 sec m data mangana */
@@ -29,8 +30,10 @@ function App() {
 
   useEffect(() => {
     async function getProducts() {
-      let response = await fetch("https://dummyjson.com/products");
-      let data = await response.json();
+      // let response = await fetch("https://dummyjson.com/products");
+      // let data = await response.json();
+
+      let {data} = await axios.get("https://dummyjson.com/products"); // one line fetch using axios
 
       setProductCount(data.total);
       setProduct(data.products);
