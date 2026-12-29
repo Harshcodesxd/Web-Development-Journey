@@ -1,15 +1,54 @@
 import { useState } from "react";
-import { BrowserRouter, Routes, Route, Router, Outlet, Link } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Router,
+  Outlet,
+  Link,
+  useParams,
+} from "react-router-dom";
 import NotFoundPage from "./components/NotFoundPage";
 import Login from "./components/Login";
 import Dashbaord from "./components/Dashbaord";
 
+const products = [
+  {
+    id: 1,
+    title: "Laptop",
+  },
+  {
+    id: 2,
+    title: "Mobile",
+  },
+];
+
 function Home() {
-  return <h1>Home</h1>;
+  return (
+    <div>
+      <h1>Home</h1>
+      <div>
+        {products.map((p) => (
+          <section>
+            <Link to={`/product-page/${p.id}`}>{p.title}</Link>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function ProductPage() {
-  return <h1>Product Page</h1>;
+  const { id } = useParams();
+
+  const data = products.find((p) => p.id === Number(id));
+
+  return (
+    <div>
+      <h1>Product Page</h1>
+      {data ? <p>{data.title}</p> : "No Product Found"}
+    </div>
+  );
 }
 
 function AboutUs() {
@@ -30,11 +69,9 @@ function Navbar() {
         <br />
         <Link to={"/login"}>Login</Link>
         <br />
-         
-       
       </ul>
-      <Outlet />{/* for rendering childs */}
-      
+      <Outlet />
+      {/* for rendering childs */}
     </>
   );
 }
@@ -58,19 +95,14 @@ function App() {
         {" "}
         {/* Nested routing */}
         <Route path="/" element={<Home />} />
-        <Route path="/product-page" element={<ProductPage />} />
+        <Route path="/product-page/:id" element={<ProductPage />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/dashboard" element={<Dashbaord />} />
       </Route>
-
-      
-      <Route path="/contact-us" element={<h1>Contact Us Page</h1>}/> 
-      <Route path="/login" element={<Login/> }/>                          
-
-
-      
-      <Route path="*" element={<NotFoundPage />}/>                   {/* fallback Route for 404 page */}
-
+      <Route path="/contact-us" element={<h1>Contact Us Page</h1>} />
+      <Route path="/login" element={<Login />} />
+      <Route path="*" element={<NotFoundPage />} />{" "}
+      {/* fallback Route for 404 page */}
     </Routes>
   );
 }
