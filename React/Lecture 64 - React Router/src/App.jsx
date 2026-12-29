@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { BrowserRouter, Routes, Route, Router, Outlet, Link } from "react-router-dom";
 import NotFoundPage from "./components/NotFoundPage";
+import Login from "./components/Login";
+import Dashbaord from "./components/Dashbaord";
 
 function Home() {
   return <h1>Home</h1>;
@@ -23,6 +25,12 @@ function Navbar() {
         <Link to={"/product-page"}>Product Page</Link>
         <br />
         <Link to={"/about-us"}>About us</Link>
+        <br />
+        <Link to={"/contact-us"}>Contact Us</Link>
+        <br />
+        <Link to={"/login"}>Login</Link>
+        <br />
+         
        
       </ul>
       <Outlet />{/* for rendering childs */}
@@ -52,10 +60,17 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/product-page" element={<ProductPage />} />
         <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/dashboard" element={<Dashbaord />} />
       </Route>
 
       
-      <Route path="*" element={<NotFoundPage />}/> {/* fallback Route for 404 page */}
+      <Route path="/contact-us" element={<h1>Contact Us Page</h1>}/> 
+      <Route path="/login" element={<Login/> }/>                          
+
+
+      
+      <Route path="*" element={<NotFoundPage />}/>                   {/* fallback Route for 404 page */}
+
     </Routes>
   );
 }
