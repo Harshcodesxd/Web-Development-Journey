@@ -5,23 +5,57 @@ import axios from "axios";
 function RecipeDetail() {
   const { id } = useParams();
 
-  const [recipe, setRecipe] = useState([]);
+  const [recipe, setRecipe] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState("");
 
   async function fetchRecipe(params) {
     try {
       const { data } = await axios.get(`https://dummyjson.com/recipes/${id}`);
       setRecipe(data);
-      // console.log(data);
-    } catch (error) {}
+   
+    } catch (error) {
+      setErrorMsg("Could not load recipe details. Please try again.")
+    }
+
+       setLoading(false);
   }
 
   useEffect(() => {
     fetchRecipe();
   }, []);
 
+  if (loading) {
+    return <p className="text-center py-6 text-muted">Loading...</p>;
+  }
+
+  if (errorMsg) {
+    return (
+      <main className="max-w-6xl mx-auto px-4 py-8">
+        <Link
+          to="/"
+          className="text-accent hover:underline inline-flex items-center gap-1 mb-4"
+        >
+          <svg
+            className="w-4 h-4 stroke-current fill-none"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+          >
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          Back to Home
+        </Link>
+
+        <p className="text-accent">{errorMsg || "Recipe not found."}</p>
+      </main>
+    );
+  }
+
   return (
     <main className="max-w-6xl mx-auto px-4 py-8">
-      <Link to={"/"}
+      <Link
+        to={"/"}
         href="#"
         className="text-accent hover:underline inline-flex items-center gap-1 mb-6"
       >
