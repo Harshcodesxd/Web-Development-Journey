@@ -3,7 +3,7 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import { Route, Routes } from "react-router";
 import NotFound from "./pages/NotFound";
-import RecipePage from "./pages/RecipePage";
+import RecipeDetail from "./pages/RecipeDetail";
 
 function App() {
   return (
@@ -11,7 +11,7 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/recipe/:id" element={<RecipePage />} />
+        <Route path="/recipe/:id" element={<RecipeDetail />} />
         <Route path="*" element={<NotFound />}/>
       </Routes>
     </div>
