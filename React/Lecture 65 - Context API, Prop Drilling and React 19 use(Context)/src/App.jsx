@@ -1,11 +1,14 @@
-import { useContext } from "react";
+import { use, useContext } from "react";
 import { UserContext } from "./main";
-
+import Navbar from "./components/Navbar";
+import ChangeTheme from "./components/ChangeTheme";
 
 
 function GrandChild() {
-  const value = useContext(UserContext)
-console.log(value);
+  // const value = useContext(UserContext)
+  const value = use(UserContext);
+
+  console.log(value);
   return (
     <div style={{ backgroundColor: "teal", padding: "20px" }}>
       <h1>GrandChild - {value}</h1>
@@ -21,6 +24,7 @@ function Child() {
     </div>
   );
 }
+
 function Parent() {
   return (
     <div style={{ backgroundColor: "brown", padding: "20px" }}>
@@ -31,11 +35,11 @@ function Parent() {
 }
 
 function App() {
-
   return (
-    <div style={{ backgroundColor: "rebeccapurple", padding: "20px" }}>
-      <h1>App</h1>
-      <Parent />
+    <div>
+      {/* <h1>App</h1> */}
+          <Navbar />
+     <ChangeTheme/>
     </div>
   );
 }
