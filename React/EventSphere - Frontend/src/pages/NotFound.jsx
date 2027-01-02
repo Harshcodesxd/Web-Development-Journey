@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Compass, Home, House } from 'lucide-react';
 import { Link } from 'react-router';
+import React from 'react';
 
 function NotFound() {
   return (
